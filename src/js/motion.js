@@ -450,15 +450,19 @@
     if (N < 5) return false;
     wrap.classList.add('giostra');
     const passo360 = 360 / N;
-    /* le schede crescono con lo schermo (272px a 1100, 340 dai 1500 in su) */
-    let larg = 272;
-    const misura = () => { larg = Math.max(272, Math.min(340, Math.round(innerWidth * .22))); pista.style.setProperty('--W', larg + 'px'); };
-    misura();
-    /* l'anello è LARGO quasi quanto lo schermo (01.12, «la giostra ampia, quasi
-       full width»): il raggio segue la larghezza della finestra, mai sotto il
-       minimo in cui le schede si toccano */
-    let R = 0;
-    const raggio = () => { misura(); const Rmin = Math.round(larg / 2 / Math.tan(Math.PI / N)) + 26; R = Math.max(Rmin, Math.min(Math.round(innerWidth * .6), 1300)); pista.style.setProperty('--R', R + 'px'); };
+    /* Le misure (01.12, «tipo così le dimensioni della giostra», con un
+       riferimento: sette schede in vista, la prima e l'ultima quasi sul bordo
+       dello schermo, schede piccole e vicine, quelle ai lati di scorcio).
+       Il raggio è il 50% della larghezza; la scheda è il 78% dello spazio fra
+       due schede sull'anello, quindi resta un filo d'aria fra l'una e l'altra
+       a qualunque larghezza. */
+    let larg = 272, R = 0;
+    const raggio = () => {
+      R = Math.max(420, Math.min(Math.round(innerWidth * .5), 1200));
+      larg = Math.max(190, Math.min(320, Math.round(.78 * 2 * Math.PI * R / N)));
+      pista.style.setProperty('--R', R + 'px');
+      pista.style.setProperty('--W', larg + 'px');
+    };
     raggio(); addEventListener('resize', () => { raggio(); disegna(); }, { passive: true });
     schede.forEach((n, i) => n.style.setProperty('--g', (i * passo360).toFixed(3) + 'deg'));
 

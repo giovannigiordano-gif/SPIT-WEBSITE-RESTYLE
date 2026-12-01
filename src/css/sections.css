@@ -575,7 +575,7 @@ html.barra-via .hero__campo i { animation-play-state: paused; }
    contenitore solo con movimento pieno e sopra i 1100px; scrive --R (il raggio)
    sulla pista e --g (l'angolo) su ogni scheda. Niente maschera sulla pista: una
    maschera appiattirebbe il 3D. Le schede di spalle non si vedono. */
-.squadra__wrap.giostra { position: relative; overflow: hidden; perspective: 3200px; perspective-origin: 50% 42%; height: calc(var(--W, 272px) * 4 / 3 + 110px); padding-block: 0; }
+.squadra__wrap.giostra { position: relative; overflow: hidden; perspective: 2300px; perspective-origin: 50% 42%; height: calc(var(--W, 272px) * 4 / 3 + 110px); padding-block: 0; }
 .giostra .squadra__pista {
   position: absolute; left: 50%; top: 48px; display: block; width: 0; height: calc(var(--W, 272px) * 4 / 3);
   transform-style: preserve-3d; -webkit-mask-image: none; mask-image: none; cursor: grab;

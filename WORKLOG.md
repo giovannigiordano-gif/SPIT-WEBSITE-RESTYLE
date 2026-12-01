@@ -1015,6 +1015,8 @@ Verifica: 1440 con la giostra (due fotogrammi, prima e dopo la freccia), telefon
 - **Da guardare**: il capitolo 04 della home ora apre con «Dal 2020, senza arrotondare.» (era l'attacco delle schede) e nessun titolo. Proposta: un titolo vero, o spostare la frase.
 - Il test «pausa del nastro» è diventato «pausa della giostra». 46/46; nessuno sbordo né errore JS a 1440 e 390, home e Risultati.
 
+*Le misure della giostra sul riferimento (01.12)* — «Tipo così le dimensioni della giostra» (con la cattura di un anello a sette schede, la prima e l'ultima quasi sul bordo). Raggio al 50% della larghezza della finestra (tetto 1200px); la scheda è il 78% dello spazio fra due schede sull'anello (190–320px: a 1440 circa 270), prospettiva 2300px, così le schede ai lati si vedono di scorcio e restano vicine. Con tredici schede (dodici persone e la porta) ne sono in vista cinque o sei: il riferimento ne ha sette perché ne ha di più; per averne sette serve più gente sull'anello, non più larghezza. Test 46/46.
+
 ### Cosa è stato fatto, fase per fase (skill applicate)
 
 **Fase 1 — design system** (impeccable craft-floor, design-taste-frontend, ui-ux-pro-max checklist)

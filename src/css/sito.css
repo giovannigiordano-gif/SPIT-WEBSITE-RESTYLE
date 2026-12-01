@@ -1331,7 +1331,7 @@ background: rgba(255,130,0,.09); border-color: var(--c-bordo-ar);
 .pers--porta::after { display: none; }
 .pers--porta:hover { background: rgba(255,130,0,.14); }
 .pers--porta .frecc { border-color: var(--c-ar); color: var(--c-ar); }
-.squadra__wrap.giostra { position: relative; overflow: hidden; perspective: 3200px; perspective-origin: 50% 42%; height: calc(var(--W, 272px) * 4 / 3 + 110px); padding-block: 0; }
+.squadra__wrap.giostra { position: relative; overflow: hidden; perspective: 2300px; perspective-origin: 50% 42%; height: calc(var(--W, 272px) * 4 / 3 + 110px); padding-block: 0; }
 .giostra .squadra__pista {
 position: absolute; left: 50%; top: 48px; display: block; width: 0; height: calc(var(--W, 272px) * 4 / 3);
 transform-style: preserve-3d; -webkit-mask-image: none; mask-image: none; cursor: grab;
