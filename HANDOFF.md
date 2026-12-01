@@ -223,7 +223,7 @@ Team · Eventi · Podcast (con il logo) · Candidatura.
 4. **03 Il metodo** — la staffetta: il percorso dei passaggi con il cubo che li accende
 5. **04 I risultati** — i cartelli, i numeri a unità, le testimonianze video (il nastro delle schede dei clienti
    è stato tolto il 01.12, da home e da Risultati)
-6. **05 Le persone** — la squadra (carosello a ventaglio; la giostra 3D provata il 01.12 è stata tolta)
+6. **05 Le persone** — la squadra (carosello a ventaglio; la giostra 3D provata il 01.12 è stata tolta) (sotto i 700px: tre per vista, scorrimento continuo con pausa)
 7. **06 Il podcast**
 8. **Dove siamo** — centrata, mappa vera, le sedi
 9. **Finale** — FATTURARE ×3 a filo sinistro con il braccio che alza il cubo; i contatti arancioni
@@ -483,6 +483,12 @@ Poi il **deploy** (lo fa Claude con il connettore Novamira; lo zip non si carica
 2. `curl -X PUT -H "X-Novamira-Upload-Token: …" --data-binary @wordpress/dist/spit.zip <upload_url>`;
 3. `novamira/execute-php`: `WP_Filesystem(); unzip_file(zip, get_theme_root());` e, finito, cancellare
    `wp-content/uploads/spit-deploy/`.
+4. **Svuotare la cache dell'hosting** (GoDaddy + Cloudflare), altrimenti il sito pubblico resta quello vecchio:
+   nello stesso `execute-php` `$GLOBALS['wpaas_cache_class']->do_ban_no_flush();` (parte a fine richiesta;
+   `ban()` chiamato a mano non fa nulla). Verifica: `curl -sI https://salesprocess.it/` → `CF-Cache-Status: MISS`
+   e la nuova versione nel `sito.css?ver=`. Attenzione: l'hosting dice ai browser di tenere l'HTML per 31 giorni
+   (`max-age=2678400`, non modificabile dal tema): per guardare una modifica subito, finestra in incognito o
+   ricarica forzata. Con Playwright su salesprocess.it usare `waitUntil: 'load'` (`networkidle` non arriva mai).
 
 Per un ritocco ai soli CSS/JS/immagini basta lo stesso giro; i file PHP non si scrivono con `write-file`
 (WordPress li accetta solo nella sandbox): vanno nello zip.
