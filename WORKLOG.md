@@ -987,6 +987,13 @@ non è pubblicato su salesprocess.it e nella prima immagine ricevuta le cifre no
 Verifica: 1440, 1024, 390 e 360 senza sbordi; 46/46 test (due nuovi: badge e nav portano allo stesso numero);
 Lighthouse mobile home 96 / 100 / 100 / 100, Metodo 99 / 100 / 100 / 100.
 
+*Passaggio di consegne (01.12)* — «Fammi handoff, che entro con un altro account, e prepara il prompt per leggerlo.»
+`HANDOFF.md` era fermo al 14.10: riscritto sullo stato attuale tenendo la numerazione (il WORKLOG cita §6 e §7). Nuovo
+§0 con le regole di lavoro dell'utente (le sue parole, commit per ogni modifica, push sui due rami); architettura
+con i moduli 3D, il bundle dei CSS e le pagine nascoste; la home a capitoli; le decisioni del cliente aggiornate al
+20.10; le regole tecniche scoperte dopo il 14.10; i bloccanti senza il numero verde; i comandi di verifica; in §12
+il prompt da incollare nella nuova sessione.
+
 ### Cosa è stato fatto, fase per fase (skill applicate)
 
 **Fase 1 — design system** (impeccable craft-floor, design-taste-frontend, ui-ux-pro-max checklist)

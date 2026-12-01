@@ -1,13 +1,59 @@
 # HANDOFF — Restyling salesprocess.it
 
-**Progetto:** nuovo sito Sales Process Italia
+**Progetto:** nuovo sito Sales Process Italia, restyling del sito statico
 **Cartella:** `C:\Users\UTENTE\Desktop\Nuovo sito spit`
-**Stato:** prototipo statico completo e navigabile, 8 pagine, in attesa di dati reali dal cliente
-**Ultimo aggiornamento:** ottobre 2026
+**Ramo di lavoro:** `restyling-wow` (il `main` locale è il sito originale e non si tocca)
+**Repository:** https://github.com/giovannigiordano-gif/SPIT-WEBSITE-RESTYLE (**pubblico**): `restyling-wow`
+e `main` remoto hanno lo stesso contenuto
+**Online:** https://spit-restyle.vercel.app (Vercel, si aggiorna da solo a ogni push in circa 30 s;
+`noindex` sul dominio vercel.app)
+**Stato:** otto pagine complete, verificate e online. Ultimo lavoro: 20.10.2026 (numero verde).
+Restano i dati del cliente (§7) e le decisioni di `WORKLOG.md` §6.
+**Ultimo aggiornamento di questo file:** 1 dicembre 2026
 
-> **Leggi prima questo file, poi `docs/superpowers/specs/2026-09-09-salesprocess-restyling-design.md`.**
-> La sezione **"Regole non negoziabili"** contiene decisioni già prese con il cliente: disfarle
-> significa rifare un giro di revisione già chiuso.
+> **Se riprendi da un'altra sessione o da un altro account:** leggi questo file per intero,
+> soprattutto **§0** (come si lavora) e **§6** (regole non negoziabili). Poi `WORKLOG.md` §6 «Da
+> decidere insieme» e le ultime voci di §3, poi `DESIGN.md`, che è il design system vigente.
+> Il prompt pronto da incollare è in **§12**.
+
+---
+
+## 0 · Come si lavora — le regole dell'utente (vincolanti)
+
+L'utente è l'agenzia che segue Sales Process. Le regole che ha dato, con le sue parole:
+
+- «Lavora dall'inizio alla fine senza fermarti a chiedermi conferme.»
+- «Non fare domande a meno che sia impossibile procedere (es. credenziali mancanti o file
+  indispensabile assente). In quel caso: annota il blocco, passa alla parte successiva e riprendi dopo.»
+- «Se un'azione è distruttiva o irreversibile (cancellare file, riscrivere la history git, toccare
+  produzione o deploy), NON farla: annotala in fondo come "da decidere insieme".» → in `WORKLOG.md` §6.
+  I push e il deploy su Vercel li ha chiesti lui: quelli si fanno.
+- «Usa un task list e aggiornalo man mano.»
+- «Tieni un file `WORKLOG.md` nella root con: fasi completate, scelte fatte, problemi trovati, cosa resta.»
+- «Lavora su un branch dedicato (`restyling-wow`), non su main.»
+- «Committa ogni modifica che fai»: **un commit per ogni modifica**, anche piccola (una foto cambiata),
+  messaggio chiaro in italiano; mai lasciare modifiche non committate a fine turno.
+- «Pusha il sito live su questa repo sempre»: **dopo ogni commit, push su entrambi i rami.**
+
+  ```bash
+  git push origin restyling-wow
+  git push origin restyling-wow:main
+  ```
+
+  Mai force-push. Il repository è pubblico: niente segreti, niente documenti privati del cliente,
+  niente visura camerale.
+
+Abitudini del progetto, da tenere:
+
+- Ogni giro si chiude aggiornando `WORKLOG.md` (§3 la fase con la verifica, §4/§5 se servono, §6 cosa
+  resta da decidere), `DESIGN.md` se cambia il design system, e `.impeccable/design.json` (il file
+  laterale del design) se cambiano motion, colori o componenti. Di solito il codice va in un commit e la
+  documentazione in un secondo commit «WORKLOG e DESIGN: …».
+- Prima di dire «fatto» si verifica (§11): build, catture a desktop e telefono, test, movimento
+  ridotto, e Lighthouse se il lavoro tocca il caricamento.
+- L'utente segue anche dal telefono: video e catture dei risultati si mandano in chat.
+- Le risposte sono in italiano, brevi: cosa si vede, dove, cosa è stato verificato.
+- Non si inventano testi né dati. Il logo vero e il badge del numero verde non si ridisegnano mai.
 
 ---
 
@@ -16,173 +62,173 @@
 ```bash
 cd "C:\Users\UTENTE\Desktop\Nuovo sito spit"
 node tools/build.mjs
-node tools/serve.mjs
+node tools/serve.mjs        # http://localhost:4321
 ```
 
-Poi apri `http://localhost:4321`. Nessuna dipendenza da installare: niente `npm install`, niente
-`node_modules`. Serve solo Node (testato su 24.x). FFmpeg è stato usato per preparare gli asset,
-ma non serve per far girare il sito.
+Nessuna dipendenza da installare: niente `npm install`, niente `node_modules`. Serve solo Node
+(testato su 24.x). FFmpeg serve per preparare asset e video di verifica, non per far girare il sito.
 
-In Claude Code c'è anche `.claude/launch.json`, quindi il preview si avvia con il tool del browser
-usando il nome **`salesprocess`**.
+In Claude Code c'è `.claude/launch.json`: il preview si avvia con il tool del browser usando il nome
+**`salesprocess`** (porta 4321).
 
 ---
 
 ## 2 · Architettura — la cosa più importante da capire
 
-**Si modifica `pages/`, non `src/*.html`.** I file HTML dentro `src/` sono **generati** e vengono
-sovrascritti a ogni build.
+**Si modifica `pages/` e i fogli in `src/css/`, non `src/*.html` né `src/css/sito.css`.** Quelli sono
+**generati** e vengono sovrascritti a ogni build. Il sito costruito è committato: Vercel pubblica
+`src/` così com'è, senza build.
 
 ```
-pages/*.html        ← SORGENTE. Solo il <main>, senza head/nav/footer.
-                      Prima riga: un commento con title: e desc:
-tools/build.mjs     ← avvolge ogni frammento con head, barra, nav, footer, script
-                      e scrive src/*.html. Qui dentro stanno anche:
-                        · il menu di navigazione (NAV, NAV_EXTRA)
-                        · il footer completo, i social, le sedi
-                        · const TEL → il numero verde (vedi §7)
-src/*.html          ← GENERATO. Non modificare a mano.
-src/css/*.css       ← sorgente, nove fogli (vedi §4)
-src/js/dati.js      ← TUTTI i contenuti strutturati + il rendering
-src/js/motion.js    ← il JS di interazione (caroselli, GSAP, mappa, form)
-src/assets/         ← solo ciò che viene servito
-assets-src/         ← originali pesanti FUORI dall'albero servito (3 MB)
-docs/research/      ← i dossier della fase di ricerca (660 KB)
-tools/serve.mjs     ← dev server statico, porta 4321
+pages/*.html          ← SORGENTE. Solo il <main>, senza head/nav/footer.
+                        Prima riga: un commento con title: e desc:
+pages/_nascoste/      ← pagine tenute da parte: il build ignora le sottocartelle
+                        (oggi c'è la pagina Eventi completa, vedi §5)
+tools/build.mjs       ← avvolge ogni frammento con head, barra, nav, menu, footer, script e
+                        scrive src/*.html. Qui dentro stanno anche:
+                          · VOCI_MENU: le sette voci della card del menu
+                          · il footer, i social, le sedi, la riga legale
+                          · const TEL   → il numero verde (badge nel footer + «Chiama» in nav)
+                          · const SITO  → il dominio per og:image (da confermare)
+                          · il cancello del 3D (html.vuole-3d, script inline nel <head>)
+                          · GSAP da CDN solo nella home
+                          · FOGLI: l'ordine di cascata dei CSS → src/css/sito.css?v=impronta
+src/*.html            ← GENERATO. Non modificare a mano.
+src/css/*.css         ← sorgente, dodici fogli (§4); sito.css è il bundle GENERATO
+src/js/dati.js        ← tutti i contenuti strutturati + il loro rendering (?v= al build)
+src/js/motion.js      ← interazione: menu, caroselli, contatori, GSAP, caricatori del 3D (?v=)
+src/js/scena3d.js     ← WebGL: i contatti 3D dell'hero (desktop e telefono)
+src/js/elica3d.js     ← WebGL: l'elica del DNA (solo desktop con puntatore fine)
+src/js/cubi3d.js      ← WebGL: i cubi lungo la home (cadono, crescono, arrivano)
+src/js/menu-polvere.js← le particelle della card del menu (tela 2D)
+src/js/vendor/three-sp.min.js ← three r170 ridotto alle classi usate (esbuild, da
+                        tools/three-sp.entry.js: il comando è in testa a quel file)
+src/assets/           ← solo ciò che viene servito
+src/_dev/             ← pagine di prova per isolare una sezione (non linkate)
+assets-src/           ← originali pesanti FUORI dall'albero servito
+docs/                 ← ricerca iniziale, spec, coppie prima/dopo
+qa/                   ← catture di verifica, ignorate da git (rigenerabili)
+tools/serve.mjs       ← dev server statico, porta 4321
+tools/qa/             ← test funzionali, audit visivo, riassunto (§11)
+vercel.json           ← pubblica src/, noindex su spit-restyle.vercel.app
 ```
 
-**Flusso tipico:** modifichi `pages/qualcosa.html` o un CSS → `node tools/build.mjs` → ricarichi.
+**Flusso tipico:** modifichi `pages/qualcosa.html`, un foglio CSS o un JS → `node tools/build.mjs` →
+ricarichi → verifichi → commit → push sui due rami.
 
 ### Perché un build e non un framework
 
-Niente React, niente Astro, niente bundler: il sito è HTML statico con GSAP da CDN. Nav e footer
-finiscono nel markup **servito** (non iniettati da JS) perché l'LCP e l'indicizzazione non devono
-dipendere dal bundle. Se in futuro serve un CMS, la struttura è già pronta per essere portata su
-Astro con poco lavoro — `dati.js` diventa il content layer.
+Niente React, niente Astro, niente bundler: HTML statico, CSS nativo (molte animazioni legate allo
+scroll), un po' di JS, GSAP solo in home, three.js servito dal sito solo dove c'è il 3D. Nav e footer
+stanno nel markup **servito** (non iniettati da JS) perché LCP e indicizzazione non devono dipendere
+dal bundle. Se serve un CMS, `dati.js` è già il livello dei contenuti.
 
 ---
 
-## 3 · La direzione di design, e perché è questa
+## 3 · La direzione di design
 
-Il cliente ha indicato **sharpify.io** come riferimento. La direzione è stata scelta dopo una fase
-di ricerca documentata in `docs/research/` (5 recon dal vivo, 5 direzioni creative, 3 giurie
-comparative, una sintesi).
+Riferimento indicato dal cliente: **sharpify.io**. La prima consegna era stata respinta perché ne
+prendeva la *struttura* ma non *l'aspetto*: la pelle attuale è allineata al riferimento (near-black
+freddo, una sola famiglia, DM Sans al display a peso 500, raggi 2/8/12/999px) con il DNA di Sales
+Process: l'arancio `#FF8200`, il marchio a quadrati, il payoff FATTURARE ×3, le foto con le mani in
+bianco e nero e l'oggetto arancione.
 
-**La prima consegna è stata respinta dal cliente** perché prendeva la *struttura* di Sharpify ma non
-il suo *aspetto*. La direzione attuale è un allineamento deliberato alla pelle del riferimento:
+**Stella polare:** «Dal buio dei contatti alla luce del fatturato». Un palco scuro unico; l'arancio è
+**luce**, non vernice. Il quadrato del marchio è il modulo di tutto e nella home diventa un oggetto: il
+cubo arancione, sparso nell'hero, che cade fra due mani nel problema, passa di mano nel metodo e viene
+alzato come un trofeo nel finale. La home si legge **a capitoli** (01–06) con copertina e chiusura.
 
-| Elemento | Scelta | Perché |
-|---|---|---|
-| Fondo | near-black freddo `#161519` + nero profondo `#020202` | misurato sul riferimento |
-| Accento | arancione `#FF8200` | DNA Sales Process, sostituisce il verde menta del riferimento |
-| Carattere | **DM Sans** | è il font del riferimento (1.853 nodi su 2.000) |
-| Display | peso **500**, non 700, a 112–132px, tracking −0,036em | misurato: è il peso 500 a renderlo elegante |
-| Contrappunto | Instrument Serif *italic* | il ruolo che nel riferimento ha Editorial Old |
-| Firma visiva | alone radiale arancione dall'alto | il riferimento la fa con un `top.webp`, qui è CSS |
-| Raggi | 2 / 8 / 12 / 999px | misurati sul riferimento |
+**La fonte di verità è `DESIGN.md`** (panoramica, colori, tipografia, componenti, do e don't).
 
 ### L'arancio non è il verde
 
-Il verde `#3DDC84` del riferimento è chiaro e poco saturo. `#FF8200` è scuro e satura al massimo
-(B=0, R clippato → **headroom di gamut zero**). Tre conseguenze cablate nei token:
+`#FF8200` satura al massimo e non ha margine verso il chiaro. Tre conseguenze cablate nei token:
 
-1. l'alone **non** è `#FF8200` ad alta alpha — darebbe `#552F07`, fango. È un nucleo caldo profondo
+1. gli aloni non sono `#FF8200` ad alta opacità (darebbe fango): sono un nucleo caldo profondo
    (`#B85B00`/`#8A4300`) con un cuore più brillante;
-2. **non esiste un arancio più brillante per l'hover** → l'hover *scurisce* il fill (`#E87300`) e
-   allarga il glow;
+2. **non esiste un arancio più brillante per l'hover**: l'hover *scurisce* il fill (`#E87300`);
 3. **testo bianco su fill arancione = 2,49:1 → vietato.** Sul fill si usa sempre `#100F12`.
 
 ---
 
 ## 4 · Il design system
 
-I nove fogli, in ordine di caricamento (l'ordine conta, è cascata):
+I dodici fogli, nell'ordine di cascata (`FOGLI` in `tools/build.mjs`; l'ordine conta):
 
-| Foglio | Righe | Cosa contiene |
-|---|---:|---|
-| `tokens.css` | 190 | **unica fonte di verità**: colori, tipografia, spazi, raggi, durate, easing |
-| `type.css` | 185 | la scala tipografica |
-| `base.css` | 287 | reset, contenitori, CTA, card, particella, maschera a scalinata |
-| `chrome.css` | 201 | barra annuncio, nav, menu mobile, piastra CTA, footer |
-| `sfondi.css` | 109 | **le atmosfere delle fasce** (vedi sotto) |
-| `sections.css` | 899 | tutte le sezioni |
-| `infografica.css` | 176 | il diagramma del contro-esempio |
-| `motion.css` | 120 | apertura, muro, reveal delle teste di sezione |
-| `interazioni.css` | 202 | ingressi a cascata, hover, barra di avanzamento, mappa |
-
-### Le atmosfere (`sfondi.css`)
-
-Il sito era un unico nero: corretto come sistema, monotono come esperienza. Cinque atmosfere,
-assegnate alla sequenza, **mai due uguali di fila**:
-
-| Classe | Direzione della luce |
+| Foglio | Cosa contiene |
 |---|---|
-| `.sf--alba` | sale dal bordo inferiore |
-| `.sf--brace` | veletta calda dall'alto a sinistra |
-| `.sf--notte` | **l'unica fascia fredda del sito** — blu `#1E3A6E` |
-| `.sf--radente` | raso da sinistra |
-| `.sf--pozzo` | nero profondo, una sola luce d'angolo |
-| `.sf--fuoco` | **una sola in tutta la pagina**, sotto il contro-esempio |
+| `font.css` | DM Sans variabile ospitata in casa |
+| `tokens.css` | **unica fonte di verità**: colori, tipografia, spazi, raggi, durate, curve, z-index |
+| `type.css` | la scala tipografica |
+| `base.css` | reset, contenitori, CTA, card, particella, maschera a scalinata, tocco |
+| `chrome.css` | barra annuncio, nav, card del menu, piastra CTA del telefono, footer |
+| `sfondi.css` | **il palco**: le sette atmosfere, la torcia, la polvere, la lama di luce, la tela dei cubi |
+| `sections.css` | le sezioni della home e i componenti condivisi |
+| `infografica.css` | il contro-esempio (la caduta in tre strati, il conto 4 → 3 → 0) |
+| `racconto.css` | la staffetta (il metodo), il nastro, il finale |
+| `pagine.css` | le pagine interne (aperture, DNA, Team, Fatturare³, Candidatura…) |
+| `motion.css` | ingressi, titoli che salgono, sipario, passaggi fra le pagine |
+| `interazioni.css` | cursore ad anello, luce al passaggio, barra di avanzamento |
 
-Tre vincoli che tengono l'insieme:
-1. la famiglia è calda. **Una sola fascia fredda**: due la farebbero diventare un tema;
-2. nessun gradiente attraversa il pivot di contrasto (sono tutti scuro→scuro), quindi il testo non
-   cambia regole di leggibilità passando da una fascia all'altra;
-3. tutto è **dipinto una volta**: nessun gradiente animato, nessun blur su area grande, nessun
-   `mix-blend-mode`. Ad alto contrasto le atmosfere si spengono.
+### Il palco
 
-### Il sistema di motion
+Un solo fondo fisso (`.palco`, z-index −1) dietro tutta la pagina; le sezioni sono trasparenti e
+**dichiarano** la loro luce (`sf--fuoco`, `data-atmo`…). Sette atmosfere in dissolvenza incrociata:
+nero, brace, alba, radente, notte (l'unica fredda), pozzo, fuoco (una sola, sotto il problema). Nella
+home cambia luce una volta per capitolo. Ad alto contrasto le atmosfere si spengono.
 
-**Un solo gesto d'ingresso** (sale + dissolve, curva `--ease-salita`) e **un solo dispositivo di
-hover** (la luce che segue il cursore). La differenza fra un sistema di motion e una collezione di
-animazioni è che qui non c'è un effetto diverso per sezione.
+### Il motion
 
-- **70% CSS nativo** (scroll-driven animations), 25% GSAP, 5% niente
-- **Un solo pin** in tutto il sito: la scena del metodo
-- **Nessuno smooth scroll globale** — no Lenis, no ScrollSmoother. Lo smoothing va sull'animazione
-  (`scrub`), non sull'input. Il pubblico è fatto di titolari di PMI su desktop Windows con la
-  rotella del mouse: è il profilo peggiore per lo scroll-hijack, e **il riferimento stesso non lo usa**
-- Ampiezza massima di hover: **3px**. Niente tilt 3D, niente magnetic hover
-- `prefers-reduced-motion` è gestito **a token**, non con un interruttore: `--travel` va a zero e la
-  dissolvenza sopravvive. **Mai** `*{animation:none!important}` — farebbe sparire per sempre ogni
-  elemento con `fill-mode: both` che parte da `opacity: 0`
+- **Tre gesti**: il gradino (foto e pannelli scoperti da quattro colonne sfalsate), la riga (il testo
+  sale in verticale dentro una maschera o si accende alla linea di lettura), la luce (segue il cursore,
+  la superficie resta ferma). Una curva d'ingresso: `--ease-salita`.
+- Molto CSS nativo legato allo scroll (`animation-timeline: view()`), GSAP **solo in home** (tetto e
+  staffetta), **nessuno smooth scroll** globale (il pubblico è su desktop Windows con la rotella).
+- **3D WebGL** (three.js ridotto, una build sola per tutte le scene): i contatti dell'hero, l'elica del
+  DNA, i cubi della home. Si scaricano dopo il load o quando servono, si fermano fuori schermo, sotto il
+  menu e a scheda nascosta. **Cancello** `html.vuole-3d`: mai con movimento ridotto, risparmio dati o
+  poca memoria (`deviceMemory < 3`); l'elica del DNA solo desktop con puntatore fine.
+- **3D di CSS** legato allo scroll, mai al cursore: titoli che si alzano ruotando, pannelli che si
+  alzano dal tavolo, ventagli di card, il cubo della staffetta.
+- Passaggi fra le pagine con View Transitions fra documenti; dove mancano, il sipario a quattro gradini.
+- `prefers-reduced-motion` è gestito **a token** (`--travel` a zero, la dissolvenza resta). **Mai**
+  `*{animation:none!important}`: farebbe sparire ogni elemento con `fill-mode: both` che parte da
+  `opacity: 0`. A movimento ridotto il sito è fermo e il 3D non si scarica.
 
 ---
 
 ## 5 · Le pagine
 
-Otto pagine. Nav desktop: Metodo · Risultati · DNA · Team · Eventi (+ Fatturare³ nel menu mobile e
-nel footer — sei voci nella barra desktop la fanno sfondare a 1200px).
+Otto pagine. Il menu è una card gigante (anche su desktop) con sette voci: Metodo · Risultati · DNA ·
+Team · Eventi · Podcast (con il logo) · Candidatura.
 
 | Pagina | Contenuto |
 |---|---|
-| `index.html` | **15 sezioni** — vedi sotto |
-| `metodo.html` | contro-esempio, la macchina pinnata, tabella input/output filtrabile, bento |
-| `risultati.html` | i numeri, nastro delle schede, fascicoli, i 33 settori |
-| `dna.html` | storia, politica della qualità, **i 10 principi** (presi da `/dna/` del cliente) |
-| `team.html` | 12 volti, i due fondatori, l'ufficio, lavora con noi |
-| `eventi.html` | Sales Process Day: garanzia, programma, filtro, form di prenotazione |
-| `fatturare.html` | podcast, articoli, i due libri, il muro |
-| `candidatura.html` | chi entra/chi no, form con squalifica in tempo reale, mappa, cosa succede dopo |
+| `index.html` | copertina, sei capitoli, Dove siamo, finale (sotto) |
+| `metodo.html` | i quattro reparti e i tre passaggi; tabella di cosa entra e cosa esce, filtrabile per reparto (sul telefono parte da Pubblicità) |
+| `risultati.html` | i numeri, le schede, i fascicoli, i 33 settori, le recensioni video |
+| `dna.html` | storia, politica della qualità, **i dieci principi** (presi parola per parola da `/dna/` del cliente) come scala a chiocciola attorno all'elica |
+| `team.html` | il marchio fatto di volti che cambiano da soli, i fondatori, l'ufficio, lavora con noi |
+| `eventi.html` | **in lavorazione** («Work in progress»); la pagina completa del Sales Process Day è in `pages/_nascoste/eventi.html` |
+| `fatturare.html` | il podcast Fatturare³ e i due libri con il link ad Amazon (gli articoli li ha tolti il cliente) |
+| `candidatura.html` | chi entra e chi no, form con squalifica in tempo reale (sotto 1 M€ porta al podcast), Dove siamo |
 
 ### La sequenza della home
 
-1. **hero** — centrato, alone dall'alto, pugno con banconote scoperto dalla maschera a scalinata
-2. **nastro prove** — carosello di 6 schede-risultato, ognuna con fonte e liberatoria
-3. **fregio** — FATTURARE a piena larghezza che scorre, una parola piena e una in contorno
-4. **tetto** — *il momento della pagina*: la trave si disegna, i 4 reparti convergono sotto, i
-   tiranti li agganciano, appare il payoff. «Sotto lo stesso tetto» reso letterale
-5. **loghi clienti** — marquee
-6. **numeri** — 3 card, numero a 124px, istogramma che rappresenta la quantità
-7. **cosa facciamo** — bento di 12 tile con icone disegnate
-8. **cartelli** — i due pugni con PIÙ CLIENTI e le banconote
-9. **contro-esempio** — *infografica*: 3 pacchetti che cadono, il conto 4 / 3 / 0
-10. **metodo** — la macchina pinnata, 4 reparti + 3 handoff
-11. **team** — slider di 12 persone + la porta alla pagina Team
-12. **testimonianze** — griglia 3×2, 5 video reali + la porta ai risultati
-13. **risorse** — podcast, evento, libri
-14. **dove siamo** — mappa a facciata + sedi
-15. **muro** — FATTURARE ×3 centrato
+1. **Copertina** — hero con i contatti 3D attorno al titolo, poi i loghi dei clienti
+2. **01 Il problema** — la caduta (due mani, il cubo che cade) e il conto 4 → 3 → 0; accanto al titolo
+   alcuni cubi 3D cadono davvero
+3. **02 La soluzione** — il tetto (i quattro reparti sotto la trave) e cosa facciamo
+4. **03 Il metodo** — la staffetta: il percorso dei passaggi con il cubo che li accende
+5. **04 I risultati** — i cartelli, il nastro delle schede (accanto al titolo una scalinata di cubi
+   3D, solo desktop), le testimonianze video
+6. **05 Le persone** — la squadra
+7. **06 Il podcast**
+8. **Dove siamo** — centrata, mappa vera, le sedi
+9. **Finale** — FATTURARE ×3 a filo sinistro con il braccio che alza il cubo; i contatti arancioni
+   ci volano dentro, poi la luce va ad accendere il CTA (su desktop la scena resta ferma per uno schermo)
+
+L'ordine e le ragioni sono scritti nel commento in testa a `pages/index.html`.
 
 ---
 
@@ -190,17 +236,28 @@ nel footer — sei voci nella barra desktop la fanno sfondare a 1200px).
 
 ### Decisioni prese **con il cliente** (non disfarle senza chiedere)
 
-| Regola | Quando è stata chiesta |
+| Regola | Quando, perché |
 |---|---|
 | **Niente parentesi quadre** negli occhielli | erano la firma del riferimento, il cliente le ha fatte togliere |
 | **Mai IBM Plex Mono** — «non voglio mai più vederlo» | tutto è DM Sans, anche le meta |
-| **Il logo è il file vero**, non ricostruito | un logo non si ridisegna: si usa |
+| **Il logo è il file vero**, mai ridisegnato | un logo non si ridisegna: si usa |
 | **Nessun nome di persona** nella sezione metodo | i referenti stanno solo sulla pagina Team |
-| **Niente quadratini arancioni** sulle card team | sostituiti da etichetta tipografica con filetto |
-| **Niente quadratini** nelle card dei reparti | sostituiti da icona + numero fantasma |
-| **Francesco Piergianni rimosso** da ogni scheda | dati, asset e copy ripuliti |
-| **Fascia ISO/P.IVA rimossa** | conteneva solo segnaposto |
-| Il muro FATTURARE è **centrato**, non a scalinata | a scalinata si leggeva come un elenco |
+| **Niente quadratini arancioni** sulle card del team e dei reparti | etichetta tipografica con filetto; icona + numero fantasma |
+| **Mai testo bianco su arancione** | 2,49:1 |
+| **Un solo bottone arancione per schermo**: è la candidatura | gli altri inviti primari sono bianchi; il sito lo fa rispettare da solo (`html.cta-gemello`) |
+| **Niente elementi fluttuanti «senza casa»** | «gli elementi fluttuanti senza casa rendono tutto disordinato»: ogni oggetto decorativo ha un posto nel racconto |
+| **I cubi 3D**: l'hero più tre momenti della home, «senza esagerare» | 16.10: non aggiungerne altrove |
+| **Non inventare testi né dati** | i segnaposto sono dichiarati (§7) |
+| Francesco Piergianni rimosso; Paola Russo tolta dal team (16.10) | dati, asset e copy ripuliti (la foto di Paola resta in `src/assets/team-webp/`) |
+| Fascia ISO rimossa | conteneva solo segnaposto |
+| Footer senza i quattro pallini della chiusa | «togli quei pallini» (16.10) |
+| «Dove siamo» centrata e con quel titolo; **la mappa si carica da sola, sempre** | 16.10 (⚠ cookie: WORKLOG §6) |
+| Podcast nel menu con il logo; i libri portano ad Amazon; articoli tolti | 16.10 |
+| Eventi: pagina «Work in progress», l'originale nascosta | 16.10 |
+| Il badge del numero verde è l'immagine del cliente, mai ridisegnato | 20.10 |
+| Il finale: era il **muro FATTURARE centrato** (decisione del cliente); su richiesta dell'agenzia («questa parte non mi piace») è il finale con la foto, payoff a filo sinistro | da confermare con il cliente finale |
+| La staffetta con card e linea (agenzia, 15.10) | il cliente aveva bocciato la «macchina» del giro 3: da confermare |
+| Le schede-risultato senza la riga della fonte (agenzia, 15.10) | ⚠ vedi §7 |
 
 > **Filippo Farronato** non è mai stato nei dati: la pagina `/team-2/` del cliente non lo include.
 > Se è in azienda, va aggiunto — non è stato "rimosso".
@@ -208,93 +265,98 @@ nel footer — sei voci nella barra desktop la fanno sfondare a 1200px).
 ### Regole tecniche (scoperte sul campo, costano tempo se si riscoprono)
 
 - **`animation-delay` è IGNORATO sulle timeline scroll-driven.** Lo stagger si fa spostando
-  `animation-range-start`. Vale per ogni `animation-timeline: view()` del progetto.
+  `animation-range-start`.
 - **Mai animare `width`, `height`, `font-size`, `font-weight`, `font-variation-settings`**: non sono
-  compositabili. `font-variation-settings` in particolare fa rifloware il testo e produce CLS.
+  compositabili; `font-variation-settings` fa rifloware il testo e produce CLS.
 - **Il reset `img{max-width:100%}` clampa il `width:400%`** della maschera a scalinata: lì serve
-  `max-width: none`, altrimenti ogni colonna mostra un quarto d'immagine schiacciato.
-- **`SplitText` con `autoSplit: true` distrugge e ricrea gli elementi** quando il webfont atterra.
-  Un tween costruito sul risultato di `SplitText.create()` resta agganciato ai nodi buttati: zero
-  errori in console, zero effetto. *(Questo bug è esattamente quello che affligge il riferimento:
-  su sharpify.io il reveal bicolore ha zero target in pagina e non si attiva mai.)*
-- **`document.fonts.ready.then(() => ScrollTrigger.refresh())`** è obbligatorio, o gli start/end
-  sono calcolati sulle metriche del fallback.
-- **Mai `.set({display:'none'})` dentro una timeline pinnata**: è una mutazione di layout che
-  disallinea start/end senza produrre un solo errore in console.
-- **Griglia CSS:** una colonna non scende sotto il `min-content` dei suoi figli. Serve
-  `min-width: 0` sui figli, o la griglia sfonda. *(È successo due volte, in due punti diversi.)*
-- **Attenzione alle media query duplicate fra fogli diversi**: a parità di specificità vince
-  l'ultimo caricato. Una `@media (max-width:1024px)` aggiunta in `sections.css` ha sovrascritto per
-  un giro la regola a una colonna del footer in `chrome.css`.
+  `max-width: none`.
+- **Con `aspect-ratio`, un `min-height` si trasferisce alla larghezza**: la mappa di Dove siamo
+  sporgeva dallo schermo. Solo proporzioni, mai un'altezza minima.
+- **Una `<canvas>` è un elemento sostituito**: con `height: auto` resta alta 150px (la misura di
+  default). Altezza esplicita.
+- **Griglia CSS:** una colonna non scende sotto il `min-content` dei figli. Serve `min-width: 0`.
+- **Media query duplicate fra fogli diversi**: a parità di specificità vince l'ultimo nella cascata
+  (`FOGLI`). `sections.css` arriva dopo `chrome.css`: una regola del footer va ripetuta lì.
+- **`document.fonts.ready.then(() => ScrollTrigger.refresh())`** è obbligatorio, o start/end sono
+  calcolati sulle metriche del fallback. **Mai `.set({display:'none'})` dentro una timeline pinnata.**
+- **WebGL:** three.js arriva **solo** da `/js/vendor/three-sp.min.js` (un modulo, in cache per tutte le
+  scene; mai dal CDN). I programmi si compilano con `renderer.compileAsync` **prima** del primo
+  fotogramma: senza, il primo fotogramma bloccava il thread (sul telefono TBT ~220 ms, contro 8–17 ms). Se
+  serve una classe di three che non c'è, si aggiunge in `tools/three-sp.entry.js` e si rifà il bundle.
+- **`fetchpriority="high"` sulle foto d'apertura peggiora l'LCP** (2,3 → 3,0 s): provato, lasciato basso.
+- **`Intl.NumberFormat('it-IT')` non raggruppa i numeri di quattro cifre** («1000»): i contatori usano
+  un formattatore con la regex `/\B(?=(\d{3})+(?!\d))/g`.
+- **Le immagini `loading="lazy"`** non sono caricate finché non si avvicinano: test e catture devono
+  portarle in vista prima di controllarle.
+- **Modifiche con script:** per sostituzioni su più righe conviene uno script Node con `split/join`
+  scritto su file; un heredoc di bash può perdere le barre rovesciate delle regex.
 - **Il pane del browser di Claude Code non segue lo scroll sotto emulazione del viewport** e i suoi
-  `clientWidth`/`innerWidth` diventano incoerenti. Per verificare un overflow reale usa
-  `window.scrollTo(500,0)` e leggi `scrollX`: se resta 0, non c'è overflow. Per ispezionare una
-  sezione lontana, generati una pagina temporanea in `src/_dev/` che la metta in cima.
+  `clientWidth`/`innerWidth` diventano incoerenti. Per gli sbordi e le sezioni lontane si usa
+  Playwright CLI (§11), o una pagina temporanea in `src/_dev/`.
 
 ### Regole di contenuto
 
-- **Un solo valore per concetto.** Il sito attuale del cliente dichiara 150 vs +800 imprenditori,
-  20 vs 30 vs 34 persone, 6 vs 9/12 mesi. Qui si pubblica il numero **verificabile**: le persone
-  sono **dodici**, perché dodici sono quelle sulla loro pagina team.
-- **Nessuna scheda-risultato senza fonte, data e liberatoria.**
-- **Ogni cifra passa da `Intl.NumberFormat('it-IT')`.** Il simbolo `$` non esiste nel sito.
-- **Mai testo bianco su arancione.**
-- I segnaposto nel codice sono marcati `prov: true` (14 occorrenze in `dati.js`) e `[da cliente]`
-  nelle pagine: è così che si trova cosa manca.
+- **Un solo valore per concetto.** Il sito vecchio dichiara numeri diversi per la stessa cosa: qui si
+  pubblica quello **verificabile** (le persone sono quelle della pagina Team).
+- **Ogni cifra in formato italiano** (punto delle migliaia, virgola dei decimali). Il simbolo `$` non
+  esiste nel sito.
+- **Le schede-risultato:** nei dati restano `prov: true`. Dal 15.10 non mostrano più la fonte
+  (decisione dell'agenzia): online vanno solo con i numeri veri e la liberatoria firmata (§7).
+- I segnaposto nel codice sono marcati `prov: true` in `dati.js` e `[da cliente]` / `.todo` nelle
+  pagine: è così che si trova cosa manca.
 
 ---
 
 ## 7 · Cosa manca dal cliente — i bloccanti
 
-### Bloccante immediato
+Il **numero verde è arrivato il 20.10**: 800 411 001, con il suo badge (§8). Si cambia in un solo
+punto, `const TEL` in cima a `tools/build.mjs`; con `null` spariscono badge e «Chiama».
 
-**Il numero verde.** Non è pubblicato da nessuna parte su salesprocess.it (verificate home, `/dna/`,
-`/team-2/`, `/quiz/`) e nell'immagine fornita le cifre non erano leggibili. **Non è stato inventato.**
-Il blocco è costruito e stilato in verde; senza cifre **non finge di essere un link** (è un `<div>`,
-non una `<a>`).
-
-Si cambia in **un solo punto**, in cima a `tools/build.mjs`:
-
-```js
-const TEL = { num: null, label: 'Numero verde da fornire' }
-//            ↑ metti qui il numero, es. '800 123 456'
-```
-
-### Dati e asset da raccogliere
+Ancora aperti (dettaglio e stato in `WORKLOG.md` §6):
 
 | Cosa | Dove serve |
 |---|---|
-| **Ragione sociale, P.IVA** | footer |
-| **Certificato ISO**: norma, ente, numero, scadenza + PDF | va reintrodotto quando ci sono i dati veri |
-| **4–6 schede-risultato reali** con liberatoria firmata | `PROVE` in `dati.js` — oggi inventate |
-| **I tre passaggi di consegna**: chi passa cosa a chi, SLA, strumento, responsabile | `HANDOFF` — è il contenuto della scena centrale |
-| **Fascicoli clienti** completi | `FASCICOLI` — oggi uno solo, provvisorio |
-| **Candidature ricevute / slot / assegnate** per trimestre | pagina candidatura |
-| **URL podcast, articoli, libri** (titoli e copertine) | `fatturare.html`, oggi marcati `.todo` |
-| **Elenco reale dei 33 settori** | `SETTORI` — oggi plausibile, da confermare |
-| **Durata media del rapporto in mesi** | manca del tutto, ed è il numero che distingue un'agenzia da un venditore di corsi |
+| **Schede-risultato reali con liberatoria firmata** ⚠ prima di andare online | `PROVE` in `dati.js` — oggi sembrano definitive |
+| **I tre passaggi di consegna**: chi passa cosa a chi, SLA, strumento, responsabile | la scena del metodo |
+| **Fascicoli clienti**, candidature per trimestre, **elenco reale dei 33 settori**, durata media del rapporto | Risultati, Candidatura |
+| **Certificato ISO**: norma, ente, numero, scadenza + PDF | il link «Certificazione» è un segnaposto dichiarato |
+| Ragione sociale, P.IVA, REA, capitale | nel footer da fonti pubbliche: da confermare sulla visura |
+| **Copertine dei libri**; podcast: ID dell'ultimo episodio, link Spotify e Apple Podcasts | Fatturare³ |
+| **Data della prossima edizione** del Sales Process Day | menu e pagina Eventi |
+| **Invio vero dei moduli** (CRM o servizio) + una riga sulla privacy accanto al bottone | Candidatura (oggi controlla ma non spedisce) |
+| Il reparto di **Andrea Berrini** (messo in Marketing) | Team |
+| Il **logo con i punti** («FATTURARE. FATTURARE. FATTURARE.») o il vettoriale | il file HD consegnato ha le virgole |
 
-### Decisione da prendere con il cliente
+### Decisioni da prendere con il cliente
 
-**Lo stack.** Oggi è un sito statico. Il sito attuale è WordPress + Elementor. Se deve restare su
-WordPress, il tetto di qualità reale scende a ~7/10 e la scena pinnata è il primo elemento
-sacrificabile. È un cambio di processo di aggiornamento, non solo un restyling.
+- **Mappa e cookie:** la mappa di Google si carica da sola (richiesta del cliente) e scrive cookie di
+  terze parti. Serve il blocco preventivo (es. iubenda, già usato per le policy) o tornare al clic.
+- **Dominio:** quando e come salesprocess.it passa al progetto Vercel; `const SITO` per og:image.
+- **Lo stack:** statico com'è, o WordPress (il sito attuale è WordPress + Elementor). Su WordPress
+  la scena pinnata e il 3D sono i primi elementi a rischio; il resto è CSS e porta bene.
+- **Le foto generate** (Higgsfield, sedici, nessun volto riconoscibile): dichiararle o sostituirle con
+  scatti veri; gli originali 2k (64 MB) sono nella storia di git (lasciarli, LFS o fuori).
+- **Il repository è pubblico:** se HANDOFF, WORKLOG, documenti e originali non devono esserlo, va reso
+  privato.
 
 ---
 
 ## 8 · Provenienza degli asset
 
-Tutto preso dal cliente, niente stock.
+Tutto dal cliente, niente stock, tranne le sedici foto generate (dichiarate sopra).
 
 | Asset | Origine | Note |
 |---|---|---|
-| `brand/logo*.webp` | PNG 4118×1001 fornito dal cliente | tre varianti ritagliate dallo stesso file |
+| `brand/logo*.webp` | PNG 4118×1001 fornito dal cliente | varianti ritagliate dallo stesso file |
 | `brand/mark.svg` | **ricostruito** misurando il PNG | 5 quadrati in scalinata. ⚠ serve il vettoriale originale |
-| `webp/hand-*.webp` | foto del sito attuale | mani nere su trasparente con oggetto arancione |
-| `webp/extra-1,2` | foto del sito attuale | i due pugni: PIÙ CLIENTI e le banconote |
-| `clients-white/*.png` | 25 loghi clienti dal sito | erano PNG trasparenti, ricolorati in bianco |
-| `team-webp/*.webp` | 12 ritratti da `/team-2/` | ritagliati 640×640, monocromia applicata in CSS |
-| `video/*.webp` | locandine dei 5 video reali | 4 YouTube + 1 Vimeo, mappati al nome verificando il DOM |
+| `favicon.ico`, `brand/favicon.svg`, `apple-touch-icon.png` | l'icona del marchio (16.10) | |
+| `brand/numero-verde.webp` | badge fornito il 20.10 | 162×58, ritagliato solo il margine trasparente; originale in `assets-src/brand/` |
+| `podcast/fatturare-logo.webp` | allegato in chat (15.10), 300×300 | originale in `assets-src/podcast/` |
+| `webp/hand-*`, `webp/extra-*` | foto del sito attuale | mani nere su trasparente con oggetto arancione |
+| `foto/*` | in parte generate (Higgsfield) | elenco, uso e prompt in `assets-src/higgsfield/provenienza.json` |
+| `clients-white/*.png` | 25 loghi clienti dal sito | ricolorati in bianco |
+| `team-webp/*.webp` | ritratti da `/team-2/`; Berrini dal 16.10 | originali in `assets-src/team*/` |
+| `video/*.webp` | locandine dei 5 video reali | 4 YouTube + 1 Vimeo |
 
 **I video sono reali**, con il nome giusto accanto a ciascuno:
 
@@ -306,34 +368,27 @@ Tutto preso dal cliente, niente stock.
 | Alessandro Scuderi | YouTube | `7yS2POkFDb4` |
 | Claudia Petrazzuolo | YouTube | `y47Ho--fc28` |
 
-> Sul sito attuale, sotto ognuno di questi cinque nomi, c'è **lo stesso paragrafo segnaposto
-> ripetuto**. Non è stato riportato: il video è la testimonianza, una didascalia falsa la indebolisce.
-
-### Prestazioni: due facciate, non due embed
-
-**Video e mappa si caricano solo al click.** Cinque iframe YouTube al caricamento costerebbero oltre
-un megabyte; l'embed di Google Maps scrive cookie di profilazione al primo byte — con una cookie
-policy iubenda attiva, caricarlo senza consenso è **un problema legale, non solo di performance**.
-
-Risultato: **zero iframe pre-caricati**, 1,9 MB serviti in totale.
+I video si caricano **solo al click** (facciata con la locandina). La mappa invece si carica da sola,
+per decisione del cliente (§7).
 
 ---
 
-## 9 · Accessibilità — stato
+## 9 · Accessibilità e prestazioni — stato
 
-Un audit tecnico completo è stato eseguito e i difetti corretti. Stato attuale:
+- **Lighthouse mobile** (16–20.10): tutte le pagine fra 95 e 99 di prestazioni (Home 96, Metodo 99),
+  accessibilità, buone pratiche e SEO 100, CLS 0. Su spit-restyle.vercel.app la SEO segna 63 solo per
+  il `noindex` voluto.
+- Contrasti verificati sui token; `--c-t4` (3,8:1) solo per testo ≥ 24px o glifi decorativi.
+- Una sola `h1` per pagina, un solo `<main>`, `lang="it"`, due livelli di titolo senza salti.
+- Tutte le immagini hanno `alt`; i campi hanno `<label>` visibile.
+- Focus ring arancione 2px; il menu è un dialogo (fuoco intrappolato, Esc chiude e rende il fuoco).
+- Bottoni di pausa veri sui movimenti automatici (il nastro delle schede, la squadra, i volti del Team);
+  i loghi si fermano al passaggio del cursore e fuori schermo. A movimento ridotto il sito è fermo e il
+  3D non si scarica.
+- Bersagli touch ≥ 44px sui puntatori grossolani; nessun testo sotto 12px.
+- Skip link, e uno per saltare la scena pinnata; nessun `href="#"`.
 
-- contrasti verificati numericamente su tutti i token (`--c-t2` 11,8:1 · `--c-t3` 6,3:1 su base)
-- `--c-t4` (3,8:1) è riservato a **testo ≥24px o glifi decorativi** — non usarlo sotto
-- una sola `h1` per pagina, un solo `<main>`, `lang="it"`, gerarchia dei titoli senza salti
-- tutte le immagini hanno `alt`, tutti i campi hanno `<label>` visibile (mai il placeholder come label)
-- focus ring arancione 2px (è l'unico colore della palette che soddisfa SC 1.4.11 senza sforzo)
-- controlli di pausa **reali** su ogni movimento automatico (SC 2.2.2 è livello A, non una gentilezza)
-- target ≥24px (SC 2.5.8)
-- skip link, e uno specifico per saltare la scena pinnata
-- nessun link `href="#"`: dove la destinazione non esiste, l'elemento **non è un link** e lo dichiara
-
-**Non verificato:** navigazione da tastiera dentro la scena pinnata, e LCP/INP su hardware reale.
+**Non verificato:** LCP e INP su hardware reale; la tastiera dentro la scena pinnata.
 
 ---
 
@@ -341,32 +396,69 @@ Un audit tecnico completo è stato eseguito e i difetti corretti. Stato attuale:
 
 | File | Cosa |
 |---|---|
-| `docs/superpowers/specs/2026-09-09-...-design.md` | la spec: processo, decisione, vincoli bloccanti |
-| `docs/research/SINTESI.md` | **102 KB** — la specifica operativa completa della direzione scelta |
-| `docs/research/direzione-*.md` | le 5 direzioni creative valutate |
-| `docs/research/giuria-*.md` | le 3 giurie comparative |
-| `docs/research/recon-*.md` | i 5 dossier di ricerca sul riferimento e sul DNA del brand |
-
-> Nota: `SINTESI.md` descrive una direzione precedente ("Scalinata Viva", nero caldo + Red Hat
-> Display). **La pelle attuale è diversa** — è l'allineamento a Sharpify chiesto dal cliente dopo
-> quella spec. Restano validi: la legge dell'arancio, i ragionamenti sul contrasto, le ricette di
-> motion, l'elenco dei dati mancanti. **Non è valida** la parte su colori caldi e tipografia.
+| `WORKLOG.md` | **il diario**: §1 audit iniziale, §2 direzione, §3 tutte le fasi con la verifica, §4 scelte, §5 problemi, §6 **da decidere insieme** |
+| `DESIGN.md` | **il design system vigente**: panoramica, colori, tipografia, elevazione, componenti, do e don't |
+| `PRODUCT.md` | il contesto del prodotto: pubblico, obiettivi, cosa c'è e cosa manca |
+| `.impeccable/design.json` | il file laterale di DESIGN.md (token, motion, componenti, in forma di dati) |
+| `docs/superpowers/specs/2026-09-09-…-design.md` | la spec iniziale: processo, decisione, vincoli |
+| `docs/research/` | la ricerca iniziale (SINTESI descrive una direzione superata: valgono la legge dell'arancio, il contrasto, le ricette di motion) |
+| `docs/prima-dopo/` | le coppie prima/dopo scelte |
+| `tools/qa/` | test e audit (§11) |
 
 ---
 
-## 11 · Primi passi suggeriti per chi riprende
-
-1. `node tools/build.mjs && node tools/serve.mjs` — guarda il sito per intero
-2. Leggi **§6 Regole non negoziabili** prima di toccare qualsiasi cosa
-3. Chiedi al cliente i dati di **§7**, partendo dal numero verde e dalle liberatorie
-4. Cerca `prov: true` in `dati.js` e `[da cliente]` nelle pagine per trovare tutti i segnaposto
-5. Decidi lo stack di produzione **prima** di investire altro lavoro sul prototipo
-
-### Comandi utili
+## 11 · Verifica e comandi utili
 
 ```bash
-node tools/build.mjs                              # ricostruisce src/ da pages/
-grep -rn "prov: true" src/js/dati.js              # trova i dati provvisori
-grep -rn "da cliente\|\.todo" pages/              # trova i segnaposto nelle pagine
-grep -n "const TEL" tools/build.mjs               # il numero verde
+node tools/build.mjs                               # ricostruisce src/ da pages/ e dai fogli
+node tools/serve.mjs                               # http://localhost:4321
+
+# test funzionali (46): una riga OK/FAIL per test, devono essere tutti OK
+playwright-cli open about:blank                    # solo se la sessione di Playwright è chiusa
+playwright-cli --raw run-code --filename=tools/qa/funzioni.js
+
+# audit visivo a tutte le larghezze, poi il riassunto (sbordi, tocco < 44px, testo < 12px, alt, console)
+bash tools/qa/run-audit.sh qa/audit-xx 1440 1024 768 390 360
+node tools/qa/riassunto.mjs qa/audit-xx
+
+# Lighthouse mobile
+npx -y lighthouse@12.6.1 http://localhost:4321/ --form-factor=mobile --output=json \
+  --output-path=lh.json --chrome-flags="--headless=new" --quiet
+
+grep -rn "prov: true" src/js/dati.js               # i dati provvisori
+grep -rn "da cliente\|\.todo" pages/               # i segnaposto nelle pagine
+grep -n "const TEL" tools/build.mjs                # il numero verde
+```
+
+Come si chiude un giro: build → catture con Playwright a 1440 e 390 (e 1024/360 se il layout cambia),
+con uno script `run-code` e `isMobile/hasTouch` per il telefono → test funzionali → controllo a
+movimento ridotto (`reducedMotion: 'reduce'`: niente movimento, niente 3D) → Lighthouse se cambia il
+caricamento → WORKLOG/DESIGN → commit e push sui due rami → controllo che spit-restyle.vercel.app sia
+aggiornato. Le catture vanno in `qa/` o nella cartella temporanea della sessione, non nel repository.
+
+---
+
+## 12 · Prompt per la nuova sessione
+
+Da incollare nella prima richiesta della nuova sessione di Claude Code, aperta su questa cartella:
+
+```text
+Riprendi il restyling del sito Sales Process Italia in questa cartella
+(C:\Users\UTENTE\Desktop\Nuovo sito spit, ramo restyling-wow).
+
+Prima di toccare qualsiasi cosa:
+1. Leggi HANDOFF.md per intero. Il §0 contiene le mie regole di lavoro e sono vincolanti: lavori
+   dall'inizio alla fine senza chiedermi conferme, un commit per ogni modifica, dopo ogni commit
+   push su restyling-wow e su main (git push origin restyling-wow && git push origin
+   restyling-wow:main), niente azioni distruttive o irreversibili (le annoti in WORKLOG.md §6).
+   Il §6 contiene le decisioni del cliente da non disfare.
+2. Leggi WORKLOG.md: il §6 «Da decidere insieme» e le voci del §3 dal 15.10 in poi.
+3. Leggi DESIGN.md (il design system vigente) e PRODUCT.md.
+4. Controlla lo stato: git status e git log -5; node tools/build.mjs; avvia il server
+   (node tools/serve.mjs, porta 4321); lancia i test con
+   playwright-cli --raw run-code --filename=tools/qa/funzioni.js (devono essere 46 OK;
+   se Playwright dice che la sessione è chiusa, prima playwright-cli open about:blank).
+
+Poi rispondimi in italiano con: lo stato in cinque righe, l'ultimo commit, l'esito dei test e le tre
+cose aperte più importanti del WORKLOG §6. Non cambiare niente finché non ti do la prossima richiesta.
 ```
