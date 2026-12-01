@@ -8,3 +8,6 @@ node_modules/
 
 # impostazioni locali dell'editor/agente
 .claude/settings.local.json
+
+# tema WordPress generato (si ricostruisce con node tools/build-wp.mjs)
+/wordpress/dist/

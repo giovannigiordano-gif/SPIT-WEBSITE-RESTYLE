@@ -1,0 +1,15 @@
+/*
+Theme Name: Sales Process
+Theme URI: https://salesprocess.it
+Author: Focusin Agency
+Description: Il sito di Sales Process Italia: palco scuro, arancione come luce, marchio a quadrati. Tema su misura (nessun page builder): il disegno vive nei fogli e negli script del tema, i contenuti strutturati (il team) nei campi personalizzati, il blog negli articoli di WordPress.
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.0
+License: Proprietary
+Text Domain: spit
+*/
+
+/* Il disegno del sito è in css/sito.css (generato dai fogli di src/css,
+   caricato da inc/assets.php). Questo file serve a WordPress per
+   riconoscere il tema. */
