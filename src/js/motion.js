@@ -433,8 +433,127 @@
       { root: nwrap, rootMargin: '0px -42% 0px -42%', threshold: 0 });
     $$('.scheda', nwrap).forEach(n => ioC.observe(n));
   }
-  carosello({ wrap: $('#squadra-wrap'), pista: $('#squadra-pista'), cards: '.pers',
-              pausa: '#squadra-pausa', prev: '#sq-prev', next: '#sq-next', v: .024 });
+  /* LA SQUADRA A GIOSTRA (01.12, «il reparto che ti consegniamo ha nomi e
+     cognomi: fallo a giostra»): le dodici persone e la porta alla pagina Team
+     stanno su un anello che gira piano attorno al suo centro, come una
+     giostra; la scheda davanti è accesa, le altre si voltano e si spengono.
+     Il giro è del tempo (non del cursore): si ferma al passaggio, al fuoco,
+     al bottone di pausa; le frecce portano avanti o indietro di una scheda e
+     il dito o il mouse la fanno girare. Solo desktop e movimento pieno: sotto
+     1100px e a movimento ridotto resta lo scorrimento nativo, come prima. */
+  function giostra({ wrap, pista, cards, pausa, prev, next, v = -.0058 }) {
+    if (!wrap || !pista || RM() || !matchMedia('(min-width: 1101px)').matches) return false;
+    /* le copie aria-hidden servivano al nastro che si avvolge: qui l'anello si chiude da solo */
+    $$(cards + '[aria-hidden="true"]', pista).forEach(n => n.remove());
+    const schede = $$(cards, pista);
+    const N = schede.length;
+    if (N < 5) return false;
+    wrap.classList.add('giostra');
+    const passo360 = 360 / N;
+    const larg = schede[0].offsetWidth || 272;
+    const R = Math.round(larg / 2 / Math.tan(Math.PI / N)) + 26;
+    pista.style.setProperty('--R', R + 'px');
+    schede.forEach((n, i) => n.style.setProperty('--g', (i * passo360).toFixed(3) + 'deg'));
+
+    let th = 0, vel = v, meta = v, last = 0, raf = 0, visibile = true, bloccato = false;
+    const norma = (a) => { a = ((a + 180) % 360 + 360) % 360 - 180; return a; };
+    const disegna = () => {
+      pista.style.transform = 'translateZ(' + (-R) + 'px) rotateY(' + th.toFixed(3) + 'deg)';
+      for (let i = 0; i < N; i++) {
+        const a = norma(i * passo360 + th), c = Math.cos(a * Math.PI / 180);
+        const n = schede[i];
+        n.style.setProperty('--o', (c > 0 ? .34 + .66 * Math.pow(c, 1.6) : .2).toFixed(3));
+        n.classList.toggle('is-centro', Math.abs(a) < passo360 / 2);
+      }
+    };
+    const tick = (t) => {
+      const dt = Math.min(48, last ? t - last : 16); last = t;
+      vel += (meta - vel) * .08;
+      th += vel * dt;
+      disegna();
+      raf = requestAnimationFrame(tick);
+    };
+    const avvia = () => { if (!raf && visibile) { last = 0; raf = requestAnimationFrame(tick); } };
+    const ferma = () => { cancelAnimationFrame(raf); raf = 0; };
+    disegna(); avvia();
+
+    wrap.addEventListener('pointerenter', () => { meta = 0; });
+    wrap.addEventListener('pointerleave', () => { if (!bloccato) meta = v; });
+    /* con la tastiera la scheda che prende il fuoco viene portata davanti */
+    wrap.addEventListener('focusin', (e) => {
+      meta = 0;
+      const i = schede.indexOf(e.target.closest(cards));
+      if (i >= 0) vaA(th + norma(-(i * passo360) - th), 380);
+    });
+    wrap.addEventListener('focusout', () => { if (!bloccato) meta = v; });
+
+    const btn = pausa && $(pausa);
+    const stato = (fermo) => {
+      bloccato = fermo; meta = fermo ? 0 : v;
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', String(fermo));
+      btn.innerHTML = fermo ? ICO_PLAY : ICO_PAUSA;
+      btn.setAttribute('aria-label', fermo ? 'Riavvia la giostra' : 'Ferma la giostra');
+    };
+    btn?.addEventListener('click', () => stato(!bloccato));
+    btn?.setAttribute('aria-label', 'Ferma la giostra');
+
+    let anim = 0;
+    function vaA(a, ms) {
+      const da = th, t0 = performance.now(); const id = ++anim;
+      const f = (t) => {
+        if (id !== anim) return;
+        const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+        th = da + (a - da) * e; vel = 0;
+        if (p < 1) requestAnimationFrame(f);
+      };
+      requestAnimationFrame(f);
+    }
+    /* un passo = una scheda; arrotonda alla scheda più vicina e si ferma */
+    const passo = (dir) => {
+      stato(true);
+      const base = Math.round(th / passo360) * passo360;
+      vaA(base - dir * passo360, 620);
+    };
+    if (prev) $(prev)?.addEventListener('click', () => passo(-1));
+    if (next) $(next)?.addEventListener('click', () => passo(1));
+
+    /* DRAG: 1px = 0,1° (il bordo davanti segue la mano); se il gesto è più
+       verticale vince lo scroll della pagina */
+    let giu = false, x0 = 0, y0 = 0, t0g = 0, mosso = false;
+    pista.addEventListener('pointerdown', (e) => {
+      giu = true; mosso = false; x0 = e.clientX; y0 = e.clientY; t0g = th;
+      pista.setPointerCapture(e.pointerId);
+    });
+    pista.addEventListener('pointermove', (e) => {
+      if (!giu) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (!mosso) {
+        if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
+        if (Math.abs(dx) < Math.abs(dy)) { giu = false; return; }
+        mosso = true; meta = 0; anim++; wrap.style.touchAction = 'none';
+      }
+      th = t0g + dx * .1; vel = 0;
+    });
+    const su = (e) => {
+      if (!giu) return; giu = false; wrap.style.touchAction = '';
+      if (mosso) {
+        const guard = (ev) => { ev.preventDefault(); ev.stopImmediatePropagation(); };
+        pista.addEventListener('click', guard, { capture: true, once: true });
+        setTimeout(() => pista.removeEventListener('click', guard, { capture: true }), 320);
+      }
+      if (!bloccato) meta = v;
+      try { pista.releasePointerCapture(e.pointerId); } catch {}
+    };
+    pista.addEventListener('pointerup', su);
+    pista.addEventListener('pointercancel', su);
+
+    document.addEventListener('visibilitychange', () => { visibile = !document.hidden; visibile ? avvia() : ferma(); });
+    new IntersectionObserver(([e]) => { visibile = e.isIntersecting; visibile ? avvia() : ferma(); }, { threshold: 0 }).observe(wrap);
+    return true;
+  }
+  giostra({ wrap: $('#squadra-wrap'), pista: $('#squadra-pista'), cards: '.pers',
+            pausa: '#squadra-pausa', prev: '#sq-prev', next: '#sq-next' });
 
   /* IL NASTRO DEI LOGHI fuori schermo si ferma (16.10, «ottimizza per
      mobile»): un'animazione infinita che gira dove nessuno guarda è solo

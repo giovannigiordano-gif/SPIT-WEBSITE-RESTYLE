@@ -99,7 +99,7 @@ src/js/dati.js        ← tutti i contenuti strutturati + il loro rendering (?v=
 src/js/motion.js      ← interazione: menu, caroselli, contatori, GSAP, caricatori del 3D (?v=)
 src/js/scena3d.js     ← WebGL: i contatti 3D dell'hero (desktop e telefono)
 src/js/elica3d.js     ← WebGL: l'elica del DNA (solo desktop con puntatore fine)
-src/js/cubi3d.js      ← WebGL: i cubi lungo la home (cadono, crescono, arrivano)
+src/js/cubi3d.js      ← WebGL: i cubi lungo la home (cadono, arrivano; «crescono» esiste nel codice ma dal 01.12 non ha più un'ancora in pagina)
 src/js/menu-polvere.js← le particelle della card del menu (tela 2D)
 src/js/vendor/three-sp.min.js ← three r170 ridotto alle classi usate (esbuild, da
                         tools/three-sp.entry.js: il comando è in testa a quel file)
@@ -220,9 +220,9 @@ Team · Eventi · Podcast (con il logo) · Candidatura.
    alcuni cubi 3D cadono davvero
 3. **02 La soluzione** — il tetto (i quattro reparti sotto la trave) e cosa facciamo
 4. **03 Il metodo** — la staffetta: il percorso dei passaggi con il cubo che li accende
-5. **04 I risultati** — i cartelli, il nastro delle schede (accanto al titolo una scalinata di cubi
-   3D, solo desktop), le testimonianze video
-6. **05 Le persone** — la squadra
+5. **04 I risultati** — i cartelli, il nastro delle schede (senza titolo visibile dal 01.12: resta
+   solo per i lettori di schermo), le testimonianze video
+6. **05 Le persone** — la squadra, a **giostra** su desktop (anello 3D che gira; sotto 1100px e a movimento ridotto, scorrimento nativo)
 7. **06 Il podcast**
 8. **Dove siamo** — centrata, mappa vera, le sedi
 9. **Finale** — FATTURARE ×3 a filo sinistro con il braccio che alza il cubo; i contatti arancioni
@@ -246,7 +246,7 @@ L'ordine e le ragioni sono scritti nel commento in testa a `pages/index.html`.
 | **Mai testo bianco su arancione** | 2,49:1 |
 | **Un solo bottone arancione per schermo**: è la candidatura | gli altri inviti primari sono bianchi; il sito lo fa rispettare da solo (`html.cta-gemello`) |
 | **Niente elementi fluttuanti «senza casa»** | «gli elementi fluttuanti senza casa rendono tutto disordinato»: ogni oggetto decorativo ha un posto nel racconto |
-| **I cubi 3D**: l'hero più tre momenti della home, «senza esagerare» | 16.10: non aggiungerne altrove |
+| **I cubi 3D**: l'hero più due momenti della home (cadono, arrivano), «senza esagerare» | 16.10: non aggiungerne altrove |
 | **Non inventare testi né dati** | i segnaposto sono dichiarati (§7) |
 | Francesco Piergianni rimosso; Paola Russo tolta dal team (16.10) | dati, asset e copy ripuliti (la foto di Paola resta in `src/assets/team-webp/`) |
 | Fascia ISO rimossa | conteneva solo segnaposto |
