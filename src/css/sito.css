@@ -1474,6 +1474,7 @@ mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
 .podcast { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
 .podcast__foto { max-width: min(62vw, 300px); }
 }
+[data-fascicoli-nota]:empty { display: none; }
 .dove .testa { justify-items: center; text-align: center; }
 .dove .testa .t-deck { max-inline-size: 58ch; }
 .mappa {

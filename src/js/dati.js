@@ -866,13 +866,11 @@ const monta = () => {
   const fl = $('#fascicoli-lista');
   if (fl) {
     fl.append(...FASCICOLI.map(fascicolo));
-    if (FASCICOLI.length < 3) {
-      const nota = el('p', 't-micro');
-      nota.style.marginTop = 'var(--s-5)';
-      nota.textContent = 'Il secondo e il terzo fascicolo escono quando i clienti firmano la liberatoria.';
-      fl.append(nota);
-    }
   }
+  /* La riga sui fascicoli che mancano sta ovunque la pagina parla di fascicoli
+     (apertura, sezione, chiusa): la scrive qui, una volta, e sparisce da sola
+     quando i fascicoli sono tre. */
+  if (FASCICOLI.length < 3) $$('[data-fascicoli-nota]').forEach(n => { n.textContent = 'Il secondo e il terzo fascicolo escono quando i clienti firmano la liberatoria.'; });
 
   /* Fascia chiara: altezza base 26px con OVERRIDE MANUALE per singolo logo,
      perché l'altezza uguale non dà peso ottico uguale.                    */

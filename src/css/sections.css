@@ -747,6 +747,8 @@ a.indice__cta::after { content: ''; position: absolute; inset: 0; }
   .podcast__foto { max-width: min(62vw, 300px); }
 }
 
+[data-fascicoli-nota]:empty { display: none; }
+
 /* ── DOVE SIAMO (16.10) ──────────────────────────────────────────────────────
    «Deve essere centrata e chiamata Dove siamo; la mappa deve caricarsi da
    sola, sempre.» Una colonna centrata: titolo e indirizzo, la mappa vera a

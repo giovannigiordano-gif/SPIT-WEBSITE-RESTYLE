@@ -1000,6 +1000,10 @@ il prompt da incollare nella nuova sessione.
 - **Icone in Dove siamo** (home e Candidatura): una per card (pin arancione per gli uffici, edificio per la sede legale, busta per la mail) e una riga di tre fatti sotto il titolo, ciascuno con il suo pittogramma: secondo piano, il caffè, il parcheggio in strada. Il testo ripetuto è uscito dal sommario, che ora dice solo l'indirizzo e la tangenziale. Tratto sottile nel colore del testo, nessun riquadro tinto (regola del sistema).
 - **Test**: «unload is not allowed» (avviso di Chrome per gli embed di Vimeo, YouTube e mappa; il nostro codice non usa unload) escluso dal controllo degli errori JS; il test delle recensioni ora conta quattro voci. 46/46, nessuno sbordo a 1440 e 390.
 
+*Fascicoli e liberatoria, titolo del nastro (01.12)* — «Il secondo e il terzo fascicolo escono quando i clienti firmano la liberatoria: legalo ovunque.» «Sei clienti, sei numeri: toglilo.»
+- **La riga sui fascicoli** compare ovunque la pagina Risultati parla di fascicoli: sotto l'apertura, sotto il titolo della sezione dei fascicoli e sotto «Il prossimo fascicolo può essere il tuo». La scrive `dati.js` una volta (`[data-fascicoli-nota]`) e sparisce da sola quando `FASCICOLI` arriva a tre. Prima stava solo in fondo alla lista. Il link «I fascicoli» del piè di pagina resta un link semplice.
+- **«Sei clienti, sei numeri.»** tolto da Risultati: il nastro mantiene un titolo solo per i lettori di schermo («Le schede dei clienti»), così la struttura dei titoli non perde un livello.
+
 ### Cosa è stato fatto, fase per fase (skill applicate)
 
 **Fase 1 — design system** (impeccable craft-floor, design-taste-frontend, ui-ux-pro-max checklist)
