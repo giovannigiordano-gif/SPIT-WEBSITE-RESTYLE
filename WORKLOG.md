@@ -1025,6 +1025,17 @@ Verifica: 1440 con la giostra (due fotogrammi, prima e dopo la freccia), telefon
 
 *Il logo del titolo «Siamo Sales Process» (01.12)* — «Qui il logo non è corretto» (freccia sul quinto quadrato). La variante usata nel titolo del tetto (`logo-h160.webp`, ritaglio 4118×846 del file del cliente) tagliava in basso il quinto quadrato del marchio e il pay-off. Ora il titolo usa il lockup intero del cliente (4118×1001, lo stesso della nav): nuova variante `logo-full-h224.webp` (922×224, senza perdita), stessa altezza relativa al testo (1,36em). Nelle varianti `logo-full-h112` e h224 ho azzerato l'alpha quasi nullo (≤ 9%) delle zone vuote: nel file originale c'era un velo quasi invisibile che disegnava un rettangolo chiaro dietro il logo. Il logo non è ridisegnato: stessi pixel, stesso file. `logo-h160.webp` e `logo.webp` non sono più usati (non cancellati). 46/46, nessuno sbordo a 1440 e 390.
 
+*Il sito diventa un tema WordPress (01.12)* — «Portalo su WordPress: un tema, Yoast, la pagina blog nascosta, i campi personalizzati del team. Deve funzionare esattamente allo stesso modo.»
+- **Il tema `spit`** è in `wp-content/themes/spit` su salesprocess.it ed è attivo. Non è una copia da tenere allineata: lo genera `node tools/build-wp.mjs` da `src/` (che a sua volta viene da `pages/` e dai fogli). Header, footer, `front-page.php` e `templates/pagina-*.php` sono generati; `wordpress/tema/` è la parte scritta a mano (functions, `inc/`, blog, 404). Uscita in `wordpress/dist/` (ignorata da git): `spit/` e `spit.zip`.
+- **Fedeltà**: confronto del `<main>` di ogni pagina fra salesprocess.it e Vercel, dopo aver normalizzato i percorsi: home, Metodo, Risultati, DNA, Eventi, Podcast e Candidatura sono **identici byte per byte**; il Team differisce solo nelle foto dei fondatori (ora dalla libreria media). Zero errori in console; GSAP, caroselli e filtri girano.
+- **Indirizzi**: `/metodo/` e simili al posto di `/metodo.html` (e `/index.html` → `/`); i vecchi `.html` fanno 301 verso i nuovi. I percorsi di asset, CSS e JS sono root-relative dentro il tema (`/wp-content/themes/spit/…`, una costante in `build-wp.mjs`).
+- **Yoast SEO 28.9** installato e configurato: titolo e descrizione di ogni pagina presi dai commenti di `pages/*.html` (`title:` e `desc:`), organizzazione (Sales Process S.r.l.), social, immagine di default (`og.jpg`), archivi autore e data spenti, tracciamento spento. I meta og/twitter e il `<title>` non sono più nel tema: li scrive Yoast. La sitemap è `/sitemap_index.xml` (otto pagine, senza blog).
+- **Team a campi personalizzati**: tipo di contenuto «Team» (menu di WordPress) con ritratto, ruolo, reparto, avvicinamento e centro del volto, spunta «fondatore» con qualifica, punti e nota. Le dodici persone sono importate. `dati.js` legge `window.SPIT_VOLTI` (stampato da `inc/team.php`); l'elenco di prima resta come ripiego. I fondatori della pagina Team escono dagli stessi campi.
+- **Blog nascosto**: pagina «Blog» privata, impostata come pagina degli articoli, con noindex Yoast. Finché non è pubblicata il blog (elenco, articoli, categorie) dà 404 a chi non è amministratore e non è linkato da nessuna parte. Si aggiorna da solo con gli «Articoli» pubblicati. Per metterlo online: pubblicare la pagina Blog e togliere il noindex dalla sua scheda Yoast. Permalink degli articoli: `/blog/nome-articolo/`.
+- **Impostazioni**: lingua italiana, fuso Europe/Rome, titolo «Sales Process», commenti chiusi, indicizzazione dei motori **attiva** (richiesta del 01.12: «indicizza tutto»), pagina e articolo di esempio nel cestino, `favicon.ico` alla radice.
+- **Tolto dall'head** ciò che WordPress e l'hosting aggiungono a ogni pagina e il disegno non usa: fogli `wp-theme`, `wp-components` e `godaddy-styles`, emoji, `wp-embed`, regole di prefetch di WordPress (restano quelle del tema), barra di amministrazione.
+- **Non verificato**: Lighthouse e prestazioni su WordPress (l'hosting aggiunge due script `wsimg.com` che il tema non controlla); l'hero 3D nel browser di prova si spegne come su Vercel (nessun WebGL lì), da guardare su un browser vero; il blog è stato visto in anteprima con articoli di prova poi eliminati, mai pubblicato.
+
 ### Cosa è stato fatto, fase per fase (skill applicate)
 
 **Fase 1 — design system** (impeccable craft-floor, design-taste-frontend, ui-ux-pro-max checklist)
@@ -1236,5 +1247,5 @@ Candidatura), indice (Fatturare³, Team), manifesto ed elenco numerato (DNA), mu
   rapporto del correttore: «video di vendita (VSL)», «passaparola»…).
 
 **Decisione con il cliente**
-- **Lo stack** (HANDOFF §7): statico com'è, o WordPress. Su WordPress la scena pinnata e l'hero 3D sono
-  i primi elementi a rischio; tutto il resto è CSS e porta bene.
+- **Lo stack**: deciso il 01.12, il sito vive su WordPress (tema `spit`, vedi HANDOFF §13). La scena
+  pinnata e l'hero 3D girano come su Vercel; da guardare su un browser vero.

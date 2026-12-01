@@ -5,11 +5,12 @@
 **Ramo di lavoro:** `restyling-wow` (il `main` locale è il sito originale e non si tocca)
 **Repository:** https://github.com/giovannigiordano-gif/SPIT-WEBSITE-RESTYLE (**pubblico**): `restyling-wow`
 e `main` remoto hanno lo stesso contenuto
-**Online:** https://spit-restyle.vercel.app (Vercel, si aggiorna da solo a ogni push in circa 30 s;
+**Online:** **https://salesprocess.it** (tema WordPress `spit`, §13) e, come anteprima statica,
+https://spit-restyle.vercel.app (Vercel, si aggiorna da solo a ogni push in circa 30 s;
 `noindex` sul dominio vercel.app)
 **Stato:** otto pagine complete, verificate e online. Ultimo lavoro: 20.10.2026 (numero verde).
 Restano i dati del cliente (§7) e le decisioni di `WORKLOG.md` §6.
-**Ultimo aggiornamento di questo file:** 1 dicembre 2026
+**Ultimo aggiornamento di questo file:** 1 dicembre 2026 (§13: il sito su WordPress)
 
 > **Se riprendi da un'altra sessione o da un altro account:** leggi questo file per intero,
 > soprattutto **§0** (come si lavora) e **§6** (regole non negoziabili). Poi `WORKLOG.md` §6 «Da
@@ -332,8 +333,7 @@ Ancora aperti (dettaglio e stato in `WORKLOG.md` §6):
 - **Mappa e cookie:** la mappa di Google si carica da sola (richiesta del cliente) e scrive cookie di
   terze parti. Serve il blocco preventivo (es. iubenda, già usato per le policy) o tornare al clic.
 - **Dominio:** quando e come salesprocess.it passa al progetto Vercel; `const SITO` per og:image.
-- **Lo stack:** statico com'è, o WordPress (il sito attuale è WordPress + Elementor). Su WordPress
-  la scena pinnata e il 3D sono i primi elementi a rischio; il resto è CSS e porta bene.
+- **Lo stack:** deciso il 01.12, il sito vive su WordPress: tema `spit` su salesprocess.it, vedi §13.
 - **Le foto generate** (Higgsfield, sedici, nessun volto riconoscibile): dichiararle o sostituirle con
   scatti veri; gli originali 2k (64 MB) sono nella storia di git (lasciarli, LFS o fuori).
 - **Il repository è pubblico:** se HANDOFF, WORKLOG, documenti e originali non devono esserlo, va reso
@@ -461,3 +461,76 @@ Prima di toccare qualsiasi cosa:
 Poi rispondimi in italiano con: lo stato in cinque righe, l'ultimo commit, l'esito dei test e le tre
 cose aperte più importanti del WORKLOG §6. Non cambiare niente finché non ti do la prossima richiesta.
 ```
+
+---
+
+## 13 · WordPress — dove vive il sito adesso
+
+Dal 01.12.2026 il sito è un **tema WordPress** su **https://salesprocess.it** (installazione GoDaddy, gestita
+con **Novamira**: connettore MCP `novamira-salesprocess-it`). Vercel (`spit-restyle.vercel.app`) resta come
+anteprima statica finché il flusso di lavoro non passa del tutto a WordPress.
+
+**Come si lavora (vale da ora, insieme alle regole del §0):** le modifiche al sito vanno **su WordPress**.
+Si scrive nei sorgenti di sempre (`pages/`, i fogli in `src/css/`, gli script in `src/js/`), si rigenera, si
+carica sul sito. Un commit per ogni modifica e il push sui due rami continuano a valere.
+
+```bash
+node tools/build-wp.mjs        # ricostruisce src/ e scrive wordpress/dist/spit/ e wordpress/dist/spit.zip
+```
+
+Poi il **deploy** (lo fa Claude con il connettore Novamira; lo zip non si carica a mano):
+1. `novamira/create-upload-link` con `path: wp-content/uploads/spit-deploy/spit.zip`, `overwrite: true`;
+2. `curl -X PUT -H "X-Novamira-Upload-Token: …" --data-binary @wordpress/dist/spit.zip <upload_url>`;
+3. `novamira/execute-php`: `WP_Filesystem(); unzip_file(zip, get_theme_root());` e, finito, cancellare
+   `wp-content/uploads/spit-deploy/`.
+
+Per un ritocco ai soli CSS/JS/immagini basta lo stesso giro; i file PHP non si scrivono con `write-file`
+(WordPress li accetta solo nella sandbox): vanno nello zip.
+
+### Com'è fatto il tema (`wordpress/`)
+
+| Cosa | Dove |
+|---|---|
+| Header, footer, home e template delle pagine | **generati** da `tools/build-wp.mjs` (non si modificano in `dist/`) |
+| `functions.php`, `inc/` (`setup`, `assets`, `team`, `blog`, `helpers`) | scritti a mano in `wordpress/tema/` |
+| Blog: `index.php`, `home.php`, `single.php`, `page.php`, `404.php`, `parts/`, `css/blog.css` | scritti a mano in `wordpress/tema/` |
+| Foglio, script, asset | copiati da `src/` con i percorsi riscritti (`/assets/…` → `/wp-content/themes/spit/assets/…`) |
+
+Cosa cambia rispetto al sito statico: indirizzi `/metodo/` (non `.html`, con 301 dai vecchi); titoli, meta e
+og/twitter li scrive **Yoast** (titolo e descrizione di ogni pagina sono nei commenti `title:`/`desc:` di
+`pages/*.html` e stanno nei campi Yoast delle pagine: cambiando il commento si aggiorna anche Yoast a mano);
+`body[data-pagina]` lo dà `spit_slug()`; la pagina in cui sei nel menu (`aria-current`) e il bottone di
+candidatura li decidono `spit_cur()` e `spit_cand()`.
+
+### Pagine e contenuti in WordPress
+
+- **Pagine** (slug = template `templates/pagina-<slug>.php`): home (`front-page.php`), `metodo`, `risultati`,
+  `dna`, `team`, `eventi`, `fatturare` (si chiama «Podcast»), `candidatura`. Il testo sta nei template,
+  non nell'editor: si cambia in `pages/*.html` e si fa il deploy.
+- **Team**: tipo di contenuto «Team» (campi personalizzati di `inc/team.php`, nessun plugin di campi):
+  ritratto, ruolo, reparto, avvicinamento e centro del volto, spunta «fondatore» con qualifica, punti e nota.
+  Aggiungere o togliere una persona si fa dal menu **Team** di WordPress, senza deploy.
+  Il rendering resta in `dati.js` (`window.SPIT_VOLTI`, con l'elenco di prima come ripiego).
+- **Blog**: pagina «Blog» **privata** e impostata come pagina degli articoli; elenca da sola gli «Articoli».
+  **Nascosto** finché la pagina non è pubblicata: 404 per chi non è amministratore, noindex, nessun link.
+  Per metterlo online: pubblicare la pagina Blog e togliere il noindex dalla sua scheda Yoast. Permalink
+  degli articoli `/blog/nome/`. Nessun testo inventato: titolo e sommario sono quelli della pagina Blog.
+- **Yoast SEO** configurato (organizzazione, social, immagine di default `og.jpg`, archivi autore e data
+  spenti, tracciamento spento). Indicizzazione dei motori **attiva** (richiesta del 01.12).
+- **Non c'è un menu di WordPress**: la card del menu è nel codice, come prima (`VOCI_MENU` in `build.mjs`).
+- Non portata: la pagina Eventi completa (`pages/_nascoste/eventi.html`): il generatore legge `src/`, che
+  non la contiene.
+
+### Approvazioni di Novamira
+
+Le azioni che installano plugin o cambiano molto il sito aspettano l'approvazione dell'utente in
+*Novamira → AI Activity*; Claude non approva mai da solo. Il 01.12 l'utente ha abbassato il livello, quindi
+oggi le chiamate partono senza attesa; ogni chiamata che cambia il sito porta comunque la sua
+descrizione (`review`).
+
+### Da guardare ancora
+
+- Prestazioni su WordPress (Lighthouse), con i due script che l'hosting aggiunge (`wsimg.com`).
+- Hero 3D e scena pinnata su un browser vero (nel browser di prova il 3D si spegne come su Vercel).
+- Cookie e mappa, il dominio `www`, i bloccanti del cliente del §7: valgono come prima, adesso sono
+  anche problemi del sito pubblico su salesprocess.it.
