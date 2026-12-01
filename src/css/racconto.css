@@ -496,7 +496,12 @@
     .finale.is-in .finale__foto img { translate: 0 0; rotate: 0deg; }
   }
 }
-.finale__sotto { display: none; }
+/* 01.12, telefono: «c'è 2 volte il braccio alzato». La sagoma piena sotto il
+   braccio serve solo alla scena ferma del desktop (più sotto). Scritta come
+   `.finale__sotto` valeva meno di `.finale__foto img`, e sotto i 1024px le due
+   foto stavano una sopra l'altra: due bracci. Stessa specificità della regola
+   che la accende, che viene dopo. */
+.finale__foto .finale__sotto { display: none; }
 .finale__foto img {
   display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain; object-position: bottom;
   /* il braccio sale dal fondo: lo si lascia sfumare invece di tagliarlo */
