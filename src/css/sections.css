@@ -144,7 +144,7 @@ html.barra-via .hero__campo i { animation-play-state: paused; }
 /* con la scena montata GSAP avvolge la staffetta in un .pin-spacer: il
    fratello che segue #cosa non è più .staffetta-sez (revisione giro 2) */
 @media (min-width: 1024px) and (min-height: 680px) { #cosa:is(:has(+ .staffetta-sez), :has(+ .pin-spacer)) { padding-bottom: calc(var(--sez-y) * .5); } }
-.nastro__testa { display: flex; align-items: end; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-6); }
+.nastro__testa { display: flex; align-items: end; justify-content: flex-end; gap: var(--s-4); margin-bottom: var(--s-6); }
 .nastro__piede { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3) var(--s-6); margin-top: var(--s-4); }
 .nastro__legenda { display: inline-flex; align-items: center; gap: 8px; }
 .nastro__wrap { overflow: hidden; padding-block: 14px; }
@@ -570,6 +570,21 @@ html.barra-via .hero__campo i { animation-play-state: paused; }
 .pers--porta::after { display: none; }
 .pers--porta:hover { background: rgba(255,130,0,.14); }
 .pers--porta .frecc { border-color: var(--c-ar); color: var(--c-ar); }
+
+/* LA GIOSTRA (01.12): l'anello delle persone. motion.js aggiunge .giostra al
+   contenitore solo con movimento pieno e sopra i 1100px; scrive --R (il raggio)
+   sulla pista e --g (l'angolo) su ogni scheda. Niente maschera sulla pista: una
+   maschera appiattirebbe il 3D. Le schede di spalle non si vedono. */
+.squadra__wrap.giostra { position: relative; overflow: hidden; perspective: 1700px; perspective-origin: 50% 42%; height: 470px; padding-block: 0; }
+.giostra .squadra__pista {
+  position: absolute; left: 50%; top: 48px; display: block; width: 0; height: 363px;
+  transform-style: preserve-3d; -webkit-mask-image: none; mask-image: none; cursor: grab;
+}
+.giostra .squadra__pista:active { cursor: grabbing; }
+.giostra .pers { position: absolute; left: -136px; top: 0; scale: 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transform: rotateY(var(--g, 0deg)) translateZ(var(--R, 560px)); }
+.giostra .pers.is-centro { border-color: rgba(255,130,0,.5); }
+.giostra .pers.is-centro img { filter: grayscale(0); }
 
 @media (max-width: 1100px), (prefers-reduced-motion: reduce) {
   .squadra__wrap { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: var(--margine); scroll-padding-inline: var(--margine); }
