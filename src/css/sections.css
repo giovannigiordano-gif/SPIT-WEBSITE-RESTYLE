@@ -575,13 +575,13 @@ html.barra-via .hero__campo i { animation-play-state: paused; }
    contenitore solo con movimento pieno e sopra i 1100px; scrive --R (il raggio)
    sulla pista e --g (l'angolo) su ogni scheda. Niente maschera sulla pista: una
    maschera appiattirebbe il 3D. Le schede di spalle non si vedono. */
-.squadra__wrap.giostra { position: relative; overflow: hidden; perspective: 1700px; perspective-origin: 50% 42%; height: 470px; padding-block: 0; }
+.squadra__wrap.giostra { position: relative; overflow: hidden; perspective: 3200px; perspective-origin: 50% 42%; height: calc(var(--W, 272px) * 4 / 3 + 110px); padding-block: 0; }
 .giostra .squadra__pista {
-  position: absolute; left: 50%; top: 48px; display: block; width: 0; height: 363px;
+  position: absolute; left: 50%; top: 48px; display: block; width: 0; height: calc(var(--W, 272px) * 4 / 3);
   transform-style: preserve-3d; -webkit-mask-image: none; mask-image: none; cursor: grab;
 }
 .giostra .squadra__pista:active { cursor: grabbing; }
-.giostra .pers { position: absolute; left: -136px; top: 0; scale: 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+.giostra .pers { position: absolute; left: calc(var(--W, 272px) / -2); top: 0; width: var(--W, 272px); scale: 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   transform: rotateY(var(--g, 0deg)) translateZ(var(--R, 560px)); }
 .giostra .pers.is-centro { border-color: rgba(255,130,0,.5); }
 .giostra .pers.is-centro img { filter: grayscale(0); }

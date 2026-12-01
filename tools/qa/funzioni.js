@@ -53,9 +53,10 @@ async page => {
   ok('home: il video entra al click', (await p.locator('.vid iframe').count()) === 1, await p.locator('.vid iframe').first().getAttribute('src').catch(() => ''));
   /* 16.10: «la mappa deve caricarsi da sola, sempre» */
   ok('home: la mappa è in pagina, senza clic', (await p.locator('#mappa iframe').count()) === 1 && (await p.locator('.mappa__btn').count()) === 0);
-  await p.locator('#nastro-pausa').scrollIntoViewIfNeeded();
-  await p.click('#nastro-pausa');
-  ok('home: pausa del nastro', (await p.getAttribute('#nastro-pausa', 'aria-pressed')) === 'true', await p.getAttribute('#nastro-pausa', 'aria-label'));
+  await p.locator('#squadra-pausa').scrollIntoViewIfNeeded();
+  await p.click('#squadra-pausa');
+  ok('home: pausa della giostra', (await p.getAttribute('#squadra-pausa', 'aria-pressed')) === 'true', await p.getAttribute('#squadra-pausa', 'aria-label'));
+  await p.click('#squadra-pausa');
   await p.locator('#sq-next').scrollIntoViewIfNeeded();
   const t0 = await p.evaluate(() => getComputedStyle(document.querySelector('#squadra-pista')).transform);
   await p.click('#sq-next'); await p.waitForTimeout(600);
