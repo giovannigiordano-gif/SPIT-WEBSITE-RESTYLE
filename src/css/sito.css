@@ -2355,6 +2355,7 @@ transition: translate var(--t-apertura) var(--ease-salita) 240ms, rotate var(--t
 .finale.is-in .finale__foto img { translate: 0 0; rotate: 0deg; }
 }
 }
+.finale__sotto { display: none; }
 .finale__foto img {
 display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain; object-position: bottom;
 -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
@@ -2390,6 +2391,9 @@ animation-range: entry 40% contain 50%;
 max-height: none;
 animation-name: trofeo-fermo; animation-range: entry 30% contain 36%;
 }
+.finale__foto { display: grid; }
+.finale__foto img { grid-area: 1 / 1; }
+.finale__foto .finale__sotto { display: block; filter: url(#finale-solido); }
 .finale .finale__payoff .mask > .finale__riga {
 animation-timeline: --finale, --finale;
 animation-range: entry calc(42% + var(--i) * 10%) contain calc(4% + var(--i) * 8%),

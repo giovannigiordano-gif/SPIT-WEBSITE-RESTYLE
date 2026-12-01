@@ -496,6 +496,7 @@
     .finale.is-in .finale__foto img { translate: 0 0; rotate: 0deg; }
   }
 }
+.finale__sotto { display: none; }
 .finale__foto img {
   display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain; object-position: bottom;
   /* il braccio sale dal fondo: lo si lascia sfumare invece di tagliarlo */
@@ -550,6 +551,10 @@
       max-height: none;
       animation-name: trofeo-fermo; animation-range: entry 30% contain 36%;
     }
+    /* la sagoma piena sotto il braccio: stessa posizione, stessa apparizione */
+    .finale__foto { display: grid; }
+    .finale__foto img { grid-area: 1 / 1; }
+    .finale__foto .finale__sotto { display: block; filter: url(#finale-solido); }
     /* revisione della regia: a entry 40–60% metà schermo era vuota */
     /* le righe atterrano, poi la luce le attraversa una dopo l'altra */
     .finale .finale__payoff .mask > .finale__riga {

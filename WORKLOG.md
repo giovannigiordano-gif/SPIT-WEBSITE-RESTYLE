@@ -1021,6 +1021,8 @@ Verifica: 1440 con la giostra (due fotogrammi, prima e dopo la freccia), telefon
 
 *Il braccio del finale, grande e sovrapposto al testo (01.12)* — «La mano vorrei fosse lì, sovrapposta parzialmente al testo e animata in apparizione» (con il contorno disegnato sulla cattura). Su desktop (scena ferma, movimento pieno) il braccio è largo metà schermo (tetto 1000px), parte dal fondo e sale fin quasi alla cima della scena, con mano e cubo al 68% della larghezza, davanti all'ultima lettera di ogni FATTURARE. L'apparizione: sale dal fondo, si raddrizza, cresce da 93% a 100% e passa da trasparente a pieno nel primo terzo della scena. La figura non prende i clic. Telefono, schermi bassi e movimento ridotto restano nella versione in colonna di prima. Verifica: 1440 e 2000 di larghezza (due punti dello scroll), nessuno sbordo, i quattro contatti 3D arrivano ancora al cubo; 46/46.
 
+*Il braccio va davanti e basta (01.12)* — «Fai che va davanti e basta.» Nella prima versione la grana della foto (le zone semitrasparenti di pelle e peli) lasciava vedere pezzi delle lettere attraverso la mano. Ora sotto il braccio c'è la sua stessa sagoma piena e scura (`.finale__sotto`, un filtro SVG che rende opaca ogni sfumatura e la ingrossa di 4px), con la stessa posizione e la stessa apparizione: le lettere spariscono dietro il braccio, senza buchi. Solo nella scena ferma del desktop; altrove l'immagine di sotto è nascosta. 46/46.
+
 ### Cosa è stato fatto, fase per fase (skill applicate)
 
 **Fase 1 — design system** (impeccable craft-floor, design-taste-frontend, ui-ux-pro-max checklist)
