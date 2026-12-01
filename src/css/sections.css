@@ -765,6 +765,14 @@ a.indice__cta::after { content: ''; position: absolute; inset: 0; }
 .dove__info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .sede { padding: var(--s-5); display: grid; gap: var(--s-3); justify-items: start; }
 .dove .sede { justify-items: center; align-content: start; text-align: center; }
+/* Le icone (01.12, «in sezione dove siamo aggiungi icone»): tratto sottile,
+   nel colore del testo, l'arancio solo sull'indirizzo di casa. Nessun
+   riquadro tinto sotto: è una regola del sistema. */
+.sede__ico { width: 28px; height: 28px; color: var(--c-t3); }
+.dove .sede:first-child .sede__ico { color: var(--c-ar-hot); }
+.dove__fatti { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3) var(--s-6); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+.dove__fatti li { display: inline-flex; align-items: center; gap: 10px; color: var(--c-t2); font-size: 15px; }
+.dove__fatti .sede__ico { width: 22px; height: 22px; flex: none; }
 @media (max-width: 1100px) { .mappa { aspect-ratio: 16 / 9; } }
 @media (max-width: 900px) { .dove__info { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .mappa { aspect-ratio: 5 / 4; } }

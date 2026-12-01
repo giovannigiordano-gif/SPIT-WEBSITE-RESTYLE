@@ -994,6 +994,12 @@ con i moduli 3D, il bundle dei CSS e le pagine nascoste; la home a capitoli; le 
 20.10; le regole tecniche scoperte dopo il 14.10; i bloccanti senza il numero verde; i comandi di verifica; in §12
 il prompt da incollare nella nuova sessione.
 
+*Testimonianza tolta, secondo piano, icone (01.12)* — «Togli la testimonianza di Claudia Mabiglia.» «Siamo a secondo piano.» «In sezione Dove siamo aggiungi icone.»
+- **Claudia Mabiglia** non c'è più dalle testimonianze (home e Risultati): restano quattro video e il lettore parte sempre dal primo. Tolta solo la voce in `VIDEO` di `dati.js`; la locandina `src/assets/video/rQK-SIR9NDY*.webp` è rimasta nella cartella (non cancello file senza chiederlo: da decidere insieme).
+- **Secondo piano** al posto di «quarto» in tutti i punti: la frase di Dove siamo (home e Candidatura), le card della sede, la pagina Team e la riga del menu.
+- **Icone in Dove siamo** (home e Candidatura): una per card (pin arancione per gli uffici, edificio per la sede legale, busta per la mail) e una riga di tre fatti sotto il titolo, ciascuno con il suo pittogramma: secondo piano, il caffè, il parcheggio in strada. Il testo ripetuto è uscito dal sommario, che ora dice solo l'indirizzo e la tangenziale. Tratto sottile nel colore del testo, nessun riquadro tinto (regola del sistema).
+- **Test**: «unload is not allowed» (avviso di Chrome per gli embed di Vimeo, YouTube e mappa; il nostro codice non usa unload) escluso dal controllo degli errori JS; il test delle recensioni ora conta quattro voci. 46/46, nessuno sbordo a 1440 e 390.
+
 ### Cosa è stato fatto, fase per fase (skill applicate)
 
 **Fase 1 — design system** (impeccable craft-floor, design-taste-frontend, ui-ux-pro-max checklist)
@@ -1101,6 +1107,7 @@ Candidatura), indice (Fatturare³, Team), manifesto ed elenco numerato (DNA), mu
 ## 6 · Da decidere insieme
 
 **Azioni che non ho fatto perché irreversibili o fuori dal mio perimetro**
+- **Locandina di Claudia Mabiglia** (`src/assets/video/rQK-SIR9NDY.webp` e `-400.webp`): non più usata dal 01.12, non cancellata.
 - **Merge di `restyling-wow` su `main` (locale)**: non fatto. Il deploy l'ha chiesto il cliente il 16.10 (vedi «Online»).
 - **Pubblicazione su GitHub** (15.10, su richiesta: «pusha il sito su questa repo, sempre»): il progetto è su
   https://github.com/giovannigiordano-gif/SPIT-WEBSITE-RESTYLE (repository **pubblico**): il ramo `restyling-wow`

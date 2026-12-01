@@ -246,7 +246,7 @@ const nav = (slug) => `
     <div class="menu__piede">
       <a class="cta cta--ar" href="/candidatura.html">Candida la tua azienda</a>
       <a class="menu__link" href="mailto:${MAIL}">${MAIL}</a>
-      <p class="menu__dove">Via Marco D'Agrate 41, Milano · quarto piano</p>
+      <p class="menu__dove">Via Marco D'Agrate 41, Milano · secondo piano</p>
       <div class="menu__social">${socialHtml()}</div>
     </div>
   </div>
