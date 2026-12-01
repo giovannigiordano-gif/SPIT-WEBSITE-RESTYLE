@@ -222,7 +222,7 @@ Team · Eventi · Podcast (con il logo) · Candidatura.
 4. **03 Il metodo** — la staffetta: il percorso dei passaggi con il cubo che li accende
 5. **04 I risultati** — i cartelli, i numeri a unità, le testimonianze video (il nastro delle schede dei clienti
    è stato tolto il 01.12, da home e da Risultati)
-6. **05 Le persone** — la squadra, a **giostra** su desktop (anello 3D che gira; sotto 1100px e a movimento ridotto, scorrimento nativo)
+6. **05 Le persone** — la squadra (carosello a ventaglio; la giostra 3D provata il 01.12 è stata tolta)
 7. **06 Il podcast**
 8. **Dove siamo** — centrata, mappa vera, le sedi
 9. **Finale** — FATTURARE ×3 a filo sinistro con il braccio che alza il cubo; i contatti arancioni

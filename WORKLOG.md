@@ -1017,6 +1017,8 @@ Verifica: 1440 con la giostra (due fotogrammi, prima e dopo la freccia), telefon
 
 *Le misure della giostra sul riferimento (01.12)* — «Tipo così le dimensioni della giostra» (con la cattura di un anello a sette schede, la prima e l'ultima quasi sul bordo). Raggio al 50% della larghezza della finestra (tetto 1200px); la scheda è il 78% dello spazio fra due schede sull'anello (190–320px: a 1440 circa 270), prospettiva 2300px, così le schede ai lati si vedono di scorcio e restano vicine. Con tredici schede (dodici persone e la porta) ne sono in vista cinque o sei: il riferimento ne ha sette perché ne ha di più; per averne sette serve più gente sull'anello, non più larghezza. Test 46/46.
 
+*La squadra torna com'era (01.12)* — «Ripristina il layout iniziale della sezione, ce lo facciamo andar bene.» La giostra è stata tolta: il capitolo 05 della home ha di nuovo il carosello a ventaglio di prima (la pista orizzontale che scorre, le frecce, la pausa, il drag). `motion.js` è identico a prima della giostra e dal CSS è uscito solo il blocco `.giostra`. Il titolo «Il reparto che ti consegniamo ha nomi e cognomi.» non è cambiato. Nella storia di git la giostra resta nei commit 89328f5, eaf0635 e 55dff07, se serve riprenderla. 46/46.
+
 ### Cosa è stato fatto, fase per fase (skill applicate)
 
 **Fase 1 — design system** (impeccable craft-floor, design-taste-frontend, ui-ux-pro-max checklist)

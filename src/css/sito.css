@@ -1331,16 +1331,6 @@ background: rgba(255,130,0,.09); border-color: var(--c-bordo-ar);
 .pers--porta::after { display: none; }
 .pers--porta:hover { background: rgba(255,130,0,.14); }
 .pers--porta .frecc { border-color: var(--c-ar); color: var(--c-ar); }
-.squadra__wrap.giostra { position: relative; overflow: hidden; perspective: 2300px; perspective-origin: 50% 42%; height: calc(var(--W, 272px) * 4 / 3 + 110px); padding-block: 0; }
-.giostra .squadra__pista {
-position: absolute; left: 50%; top: 48px; display: block; width: 0; height: calc(var(--W, 272px) * 4 / 3);
-transform-style: preserve-3d; -webkit-mask-image: none; mask-image: none; cursor: grab;
-}
-.giostra .squadra__pista:active { cursor: grabbing; }
-.giostra .pers { position: absolute; left: calc(var(--W, 272px) / -2); top: 0; width: var(--W, 272px); scale: 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-transform: rotateY(var(--g, 0deg)) translateZ(var(--R, 560px)); }
-.giostra .pers.is-centro { border-color: rgba(255,130,0,.5); }
-.giostra .pers.is-centro img { filter: grayscale(0); }
 @media (max-width: 1100px), (prefers-reduced-motion: reduce) {
 .squadra__wrap { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: var(--margine); scroll-padding-inline: var(--margine); }
 .squadra__pista { -webkit-mask-image: none; mask-image: none; transform: none !important; }
