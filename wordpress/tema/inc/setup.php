@@ -39,6 +39,12 @@ add_action('init', function () {
     remove_action('wp_enqueue_scripts', 'wp_enqueue_global_styles');
     remove_action('wp_footer', 'wp_enqueue_global_styles', 1);
     remove_action('wp_body_open', 'wp_global_styles_render_svg_filters');
+    // Le regole di prefetch le dà il <head> del tema (solo le pagine del sito, mai il prerender).
+    remove_action('wp_footer', 'wp_print_speculation_rules');
+    remove_action('wp_head', 'wp_print_speculation_rules');
+    // Il ritocco «auto sizes» di WordPress per le immagini: il sito dichiara già width, height e sizes.
+    remove_action('wp_head', 'wp_print_auto_sizes_contain_css_fix', 1);
+    add_filter('wp_img_tag_add_auto_sizes', '__return_false');
 });
 
 /* Gli indirizzi del sito statico (/metodo.html …) portano a quelli nuovi (/metodo/). */

@@ -34,10 +34,13 @@ $cat = spit_categorie();
     <div class="wrap wrap--ed">
       <div class="entry"><?php the_content(); ?></div>
 
+      <?php
+      $prec = get_previous_post();
+      $succ = get_next_post();
+      if ($prec || $succ) :
+      ?>
       <nav class="articolo__altri" aria-label="Altri articoli">
         <?php
-        $prec = get_previous_post();
-        $succ = get_next_post();
         if ($prec) {
             echo '<a class="card articolo__altro" href="' . esc_url(get_permalink($prec)) . '"><span class="t-eyebrow">Precedente</span><span class="t-t2">' . esc_html(get_the_title($prec)) . '</span></a>';
         }
@@ -46,6 +49,7 @@ $cat = spit_categorie();
         }
         ?>
       </nav>
+      <?php endif; ?>
 
       <?php if (spit_blog_online()) : ?>
         <p class="articolo__torna"><a class="cta cta--out" href="<?php echo esc_url(get_permalink(spit_blog_id())); ?>">Tutti gli articoli</a></p>

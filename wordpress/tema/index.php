@@ -10,7 +10,8 @@ get_header();
 
 $pagina_blog = spit_blog_id() ? get_post(spit_blog_id()) : null;
 if (is_home()) {
-    $titolo = $pagina_blog ? get_the_title($pagina_blog) : 'Blog';
+    // post_title e non get_the_title(): finché la pagina è privata WordPress aggiunge «Privato:»
+    $titolo = $pagina_blog ? get_post_field('post_title', $pagina_blog) : 'Blog';
     $deck = $pagina_blog ? get_the_excerpt($pagina_blog) : '';
     $occhiello = 'Blog';
 } elseif (is_search()) {

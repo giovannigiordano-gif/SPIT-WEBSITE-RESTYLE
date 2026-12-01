@@ -77,6 +77,11 @@ add_filter('excerpt_more', function () {
 function spit_categorie(?int $post_id = null): string
 {
     $cat = get_the_category($post_id ?: get_the_ID());
+    // la categoria di default («Senza categoria») non è un'informazione per il lettore
+    $default = (int) get_option('default_category');
+    $cat = array_values(array_filter((array) $cat, function ($c) use ($default) {
+        return (int) $c->term_id !== $default;
+    }));
     if (!$cat) {
         return '';
     }

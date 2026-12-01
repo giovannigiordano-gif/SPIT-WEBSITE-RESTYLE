@@ -28,6 +28,11 @@ add_action('wp_enqueue_scripts', function () {
     }
     wp_dequeue_style('global-styles');
     wp_dequeue_script('wp-embed');
+    // Fogli che WordPress 7 e l'hosting (GoDaddy) aggiungono a ogni pagina del sito:
+    // il disegno non li usa, e sono richieste in più nel percorso critico.
+    foreach (['wp-theme', 'wp-components', 'godaddy-styles', 'site-designer-shared-pattern-classes'] as $handle) {
+        wp_dequeue_style($handle);
+    }
 
     wp_enqueue_style('spit', SPIT_URI . '/css/sito.css', [], spit_impronta('/css/sito.css'));
 
