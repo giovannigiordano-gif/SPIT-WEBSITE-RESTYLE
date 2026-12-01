@@ -206,7 +206,7 @@ Team · Eventi · Podcast (con il logo) · Candidatura.
 |---|---|
 | `index.html` | copertina, sei capitoli, Dove siamo, finale (sotto) |
 | `metodo.html` | i quattro reparti e i tre passaggi; tabella di cosa entra e cosa esce, filtrabile per reparto (sul telefono parte da Pubblicità) |
-| `risultati.html` | i numeri, le schede, i fascicoli, i 33 settori, le recensioni video |
+| `risultati.html` | i numeri, le schede, i fascicoli, i 33 settori, le recensioni video (quattro) |
 | `dna.html` | storia, politica della qualità, **i dieci principi** (presi parola per parola da `/dna/` del cliente) come scala a chiocciola attorno all'elica |
 | `team.html` | il marchio fatto di volti che cambiano da soli, i fondatori, l'ufficio, lavora con noi |
 | `eventi.html` | **in lavorazione** («Work in progress»); la pagina completa del Sales Process Day è in `pages/_nascoste/eventi.html` |
@@ -356,7 +356,7 @@ Tutto dal cliente, niente stock, tranne le sedici foto generate (dichiarate sopr
 | `foto/*` | in parte generate (Higgsfield) | elenco, uso e prompt in `assets-src/higgsfield/provenienza.json` |
 | `clients-white/*.png` | 25 loghi clienti dal sito | ricolorati in bianco |
 | `team-webp/*.webp` | ritratti da `/team-2/`; Berrini dal 16.10 | originali in `assets-src/team*/` |
-| `video/*.webp` | locandine dei 5 video reali | 4 YouTube + 1 Vimeo |
+| `video/*.webp` | locandine dei 4 video reali | 3 YouTube + 1 Vimeo |
 
 **I video sono reali**, con il nome giusto accanto a ciascuno:
 
@@ -364,7 +364,6 @@ Tutto dal cliente, niente stock, tranne le sedici foto generate (dichiarate sopr
 |---|---|---|
 | Alessandro Cianflone | Vimeo | `1135278717` |
 | Roberto Straniero | YouTube | `nw8QUpAVD-4` |
-| Claudia Mabiglia | YouTube | `rQK-SIR9NDY` |
 | Alessandro Scuderi | YouTube | `7yS2POkFDb4` |
 | Claudia Petrazzuolo | YouTube | `y47Ho--fc28` |
 

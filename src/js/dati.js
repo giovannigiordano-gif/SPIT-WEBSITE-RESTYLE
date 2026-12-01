@@ -528,7 +528,7 @@ const fascicolo = (f) => el('article', 'fascicolo rise', `
   </div>`);
 
 /* ── TESTIMONIANZE VIDEO ──────────────────────────────────────────────────
-   Cinque video REALI presi dal sito del cliente, con il nome giusto
+   Quattro video REALI presi dal sito del cliente, con il nome giusto
    accanto a ciascuno (mappatura verificata sul DOM di salesprocess.it).
    Il testo che accompagnava questi video sul sito attuale era lo STESSO
    paragrafo segnaposto ripetuto sotto cinque nomi diversi: quello non lo
@@ -537,14 +537,13 @@ const fascicolo = (f) => el('article', 'fascicolo rise', `
 const VIDEO = [
   { id: '1135278717', tipo: 'vimeo', nome: 'Alessandro Cianflone' },
   { id: 'nw8QUpAVD-4', tipo: 'yt',   nome: 'Roberto Straniero' },
-  { id: 'rQK-SIR9NDY', tipo: 'yt',   nome: 'Claudia Mabiglia' },
   { id: '7yS2POkFDb4', tipo: 'yt',   nome: 'Alessandro Scuderi' },
   { id: 'y47Ho--fc28', tipo: 'yt',   nome: 'Claudia Petrazzuolo' },
 ];
 
 /* LE TESTIMONIANZE (15.10, «migliora la sezione delle recensioni»): non più
    una griglia di cinque riquadri uguali ma un LETTORE e la sua SCALETTA. Il
-   video scelto è grande; accanto, le cinque testimonianze in fila, con il
+   video scelto è grande; accanto, le quattro testimonianze in fila, con il
    volto e il nome: si sceglie, e il video parte lì. Sempre a FACCIATA:
    cinque iframe al caricamento costerebbero oltre un megabyte e secondi di
    INP, si carica il player solo al clic.                                */

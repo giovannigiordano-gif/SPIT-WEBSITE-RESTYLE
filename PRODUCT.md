@@ -57,7 +57,7 @@ oggi su WordPress + Elementor: lo stack definitivo è una decisione aperta con i
 
 - Fotografie del cliente: mani nere con oggetto arancione (`src/assets/webp/hand-*.webp`), i due pugni
   (`extra-1` PIÙ CLIENTI, `extra-2` banconote).
-- 12 ritratti reali del team, 25 loghi clienti (PNG bianchi), 5 video-testimonianza reali con locandina.
+- 12 ritratti reali del team, 25 loghi clienti (PNG bianchi), 4 video-testimonianza reali con locandina.
 - I dieci principi della pagina `/dna/` del cliente, parola per parola.
 - **Assenti, da non inventare:** liberatorie firmate, i tre passaggi di consegna reali,
   copertine e titoli dei libri, feed del podcast, durata media del rapporto.

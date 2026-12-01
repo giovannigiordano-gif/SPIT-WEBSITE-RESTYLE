@@ -101,7 +101,7 @@ async page => {
   /* 4c · risultati: le recensioni video (16.10), lo stesso lettore della
      home: niente iframe al caricamento, dalla scaletta si sceglie e parte */
   await p.goto(B + '/risultati.html', { waitUntil: 'networkidle' });
-  ok('risultati: le recensioni video ci sono', (await p.locator('#testimonianze .video__voce').count()) === 5);
+  ok('risultati: le recensioni video ci sono', (await p.locator('#testimonianze .video__voce').count()) === 4);
   ok('risultati: nessun video caricato prima del clic', (await p.locator('#testimonianze iframe').count()) === 0);
   await p.locator('#testimonianze .video__voce[data-i="2"]').scrollIntoViewIfNeeded();
   await p.click('#testimonianze .video__voce[data-i="2"]'); await p.waitForTimeout(500);
