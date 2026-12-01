@@ -1102,7 +1102,7 @@ line-height: 1; letter-spacing: -.038em;
 color: var(--c-t1);
 margin-bottom: clamp(56px, 6vw, 96px);
 }
-.tetto__titolo img { height: 1.12em; width: auto; transform: translateY(.155em); }
+.tetto__titolo img { height: 1.36em; width: auto; transform: translateY(.3em); }
 .tetto__trave { position: relative; width: min(820px, 96%); height: 40px; margin-bottom: var(--s-1); }
 .tetto__linea {
 position: absolute; inset: 0 0 auto; height: 3px;

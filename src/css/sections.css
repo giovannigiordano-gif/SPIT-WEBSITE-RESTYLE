@@ -285,7 +285,8 @@ html.barra-via .hero__campo i { animation-play-state: paused; }
 }
 /* L'altezza del lockup è legata a em, così scala col titolo; il nudge
    riporta il wordmark sulla linea di base del testo accanto.          */
-.tetto__titolo img { height: 1.12em; width: auto; transform: translateY(.155em); }
+/* 01.12, «qui il logo non è corretto»: la variante ritagliata (4118×846) tagliava il quinto quadrato e il pay-off; ora è il lockup intero del cliente (4118×1001), lo stesso della nav. */
+.tetto__titolo img { height: 1.36em; width: auto; transform: translateY(.3em); }
 
 .tetto__trave { position: relative; width: min(820px, 96%); height: 40px; margin-bottom: var(--s-1); }
 .tetto__linea {

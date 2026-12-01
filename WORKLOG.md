@@ -1023,6 +1023,8 @@ Verifica: 1440 con la giostra (due fotogrammi, prima e dopo la freccia), telefon
 
 *Il braccio va davanti e basta (01.12)* — «Fai che va davanti e basta.» Nella prima versione la grana della foto (le zone semitrasparenti di pelle e peli) lasciava vedere pezzi delle lettere attraverso la mano. Ora sotto il braccio c'è la sua stessa sagoma piena e scura (`.finale__sotto`, un filtro SVG che rende opaca ogni sfumatura e la ingrossa di 4px), con la stessa posizione e la stessa apparizione: le lettere spariscono dietro il braccio, senza buchi. Solo nella scena ferma del desktop; altrove l'immagine di sotto è nascosta. 46/46.
 
+*Il logo del titolo «Siamo Sales Process» (01.12)* — «Qui il logo non è corretto» (freccia sul quinto quadrato). La variante usata nel titolo del tetto (`logo-h160.webp`, ritaglio 4118×846 del file del cliente) tagliava in basso il quinto quadrato del marchio e il pay-off. Ora il titolo usa il lockup intero del cliente (4118×1001, lo stesso della nav): nuova variante `logo-full-h224.webp` (922×224, senza perdita), stessa altezza relativa al testo (1,36em). Nelle varianti `logo-full-h112` e h224 ho azzerato l'alpha quasi nullo (≤ 9%) delle zone vuote: nel file originale c'era un velo quasi invisibile che disegnava un rettangolo chiaro dietro il logo. Il logo non è ridisegnato: stessi pixel, stesso file. `logo-h160.webp` e `logo.webp` non sono più usati (non cancellati). 46/46, nessuno sbordo a 1440 e 390.
+
 ### Cosa è stato fatto, fase per fase (skill applicate)
 
 **Fase 1 — design system** (impeccable craft-floor, design-taste-frontend, ui-ux-pro-max checklist)
