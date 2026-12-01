@@ -220,8 +220,8 @@ Team · Eventi · Podcast (con il logo) · Candidatura.
    alcuni cubi 3D cadono davvero
 3. **02 La soluzione** — il tetto (i quattro reparti sotto la trave) e cosa facciamo
 4. **03 Il metodo** — la staffetta: il percorso dei passaggi con il cubo che li accende
-5. **04 I risultati** — i cartelli, il nastro delle schede (senza titolo visibile dal 01.12: resta
-   solo per i lettori di schermo), le testimonianze video
+5. **04 I risultati** — i cartelli, i numeri a unità, le testimonianze video (il nastro delle schede dei clienti
+   è stato tolto il 01.12, da home e da Risultati)
 6. **05 Le persone** — la squadra, a **giostra** su desktop (anello 3D che gira; sotto 1100px e a movimento ridotto, scorrimento nativo)
 7. **06 Il podcast**
 8. **Dove siamo** — centrata, mappa vera, le sedi

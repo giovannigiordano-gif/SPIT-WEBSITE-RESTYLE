@@ -1009,6 +1009,12 @@ il prompt da incollare nella nuova sessione.
 - **La squadra è una giostra** (home, capitolo 05, solo desktop con movimento pieno): le dodici persone e la porta alla pagina Team stanno su un anello 3D che gira piano attorno al suo centro (circa un minuto per giro). La scheda davanti è accesa e a colori, le altre si voltano e si spengono, quelle di spalle non si vedono. Si ferma al passaggio del cursore, al fuoco della tastiera e con il bottone di pausa («Ferma la giostra»); le frecce portano avanti o indietro di una scheda; il mouse la fa girare (1 px = 0,1°). Il giro è del tempo, mai del cursore (regola del 3D del sito). Sotto i 1100px e a movimento ridotto resta lo scorrimento nativo di prima. Costo: nessuna libreria, un rAF che si ferma fuori schermo e a scheda nascosta.
 Verifica: 1440 con la giostra (due fotogrammi, prima e dopo la freccia), telefono 390 e movimento ridotto con lo scorrimento nativo, nessuno sbordo, nessun errore JS; 46/46 test.
 
+*Giostra a tutta larghezza, nastro delle schede tolto (01.12)* — «La giostra ampia, quasi full width.» «Anche questo levalo» (con la cattura del nastro delle schede dei clienti).
+- **Giostra larga**: il raggio dell'anello segue la finestra (60% della larghezza, tetto 1300px) e le schede crescono con lo schermo (272px a 1100, fino a 340): a 1440 l'anello occupa quasi tutto lo schermo, da bordo a bordo.
+- **Il nastro delle schede-risultato** (i sei clienti con i grafici a unità) è stato tolto **sia dalla home sia da Risultati**: la cattura non diceva da quale pagina, il componente è lo stesso e i due titoli erano già usciti. Se doveva restare su una delle due pagine, si ripristina da git (commit precedente a questo). In `dati.js` restano `PROVE` e il rendering, spenti perché non c'è più la pista. Con il nastro è sparito anche il blocco «schede senza liberatoria»: i numeri provvisori non sono più in pagina (restano i «numeri a unità» e i fascicoli).
+- **Da guardare**: il capitolo 04 della home ora apre con «Dal 2020, senza arrotondare.» (era l'attacco delle schede) e nessun titolo. Proposta: un titolo vero, o spostare la frase.
+- Il test «pausa del nastro» è diventato «pausa della giostra». 46/46; nessuno sbordo né errore JS a 1440 e 390, home e Risultati.
+
 ### Cosa è stato fatto, fase per fase (skill applicate)
 
 **Fase 1 — design system** (impeccable craft-floor, design-taste-frontend, ui-ux-pro-max checklist)
