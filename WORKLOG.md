@@ -1019,6 +1019,8 @@ Verifica: 1440 con la giostra (due fotogrammi, prima e dopo la freccia), telefon
 
 *La squadra torna com'era (01.12)* — «Ripristina il layout iniziale della sezione, ce lo facciamo andar bene.» La giostra è stata tolta: il capitolo 05 della home ha di nuovo il carosello a ventaglio di prima (la pista orizzontale che scorre, le frecce, la pausa, il drag). `motion.js` è identico a prima della giostra e dal CSS è uscito solo il blocco `.giostra`. Il titolo «Il reparto che ti consegniamo ha nomi e cognomi.» non è cambiato. Nella storia di git la giostra resta nei commit 89328f5, eaf0635 e 55dff07, se serve riprenderla. 46/46.
 
+*Il braccio del finale, grande e sovrapposto al testo (01.12)* — «La mano vorrei fosse lì, sovrapposta parzialmente al testo e animata in apparizione» (con il contorno disegnato sulla cattura). Su desktop (scena ferma, movimento pieno) il braccio è largo metà schermo (tetto 1000px), parte dal fondo e sale fin quasi alla cima della scena, con mano e cubo al 68% della larghezza, davanti all'ultima lettera di ogni FATTURARE. L'apparizione: sale dal fondo, si raddrizza, cresce da 93% a 100% e passa da trasparente a pieno nel primo terzo della scena. La figura non prende i clic. Telefono, schermi bassi e movimento ridotto restano nella versione in colonna di prima. Verifica: 1440 e 2000 di larghezza (due punti dello scroll), nessuno sbordo, i quattro contatti 3D arrivano ancora al cubo; 46/46.
+
 ### Cosa è stato fatto, fase per fase (skill applicate)
 
 **Fase 1 — design system** (impeccable craft-floor, design-taste-frontend, ui-ux-pro-max checklist)
