@@ -10,7 +10,13 @@ async page => {
   const p = await ctx.newPage();
   const errori = [];
   p.on('pageerror', e => errori.push(String(e).slice(0, 160)));
-  p.on('console', m => { if (m.type() === 'error') errori.push(m.text().slice(0, 160)); });
+  /* «unload is not allowed»: lo scrive Chrome per gli embed di terze parti (Vimeo, YouTube, mappa);
+     il nostro codice non usa unload. Escluso solo questo messaggio, tutti gli altri errori contano. */
+  p.on('console', m => {
+    if (m.type() !== 'error') return;
+    if (/Permissions policy violation: unload is not allowed/.test(m.text())) return;
+    errori.push(m.text().slice(0, 160));
+  });
 
   /* 1 · candidatura: squalifica in tempo reale e invio */
   await p.goto(B + '/candidatura.html', { waitUntil: 'networkidle' });
