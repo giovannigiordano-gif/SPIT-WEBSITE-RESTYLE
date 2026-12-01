@@ -130,6 +130,78 @@
   .conto__nota { margin-top: var(--s-4); }
 }
 
+/* ── LA CATENA · 4 → 3 → 0 sul telefono (01.12) ─────────────────────────────
+   «Quattro fornitori, tre passaggi, zero responsabili: da telefono è poco
+   leggibile e poco chiara.» Le tre colonne impilate erano tre fasce con
+   la stessa grammatica ma senza nesso. Qui il conto si legge in una volta
+   (i tre numeri in fila, lo zero vuoto) e subito sotto si vede DOVE si
+   rompe: i quattro fornitori sono anelli, fra un anello e l'altro c'è un
+   passaggio, cioè un filo tratteggiato, nel colore della perdita, con il
+   suo segno. Stessi testi del conto qui sopra: nessuno nuovo. Dai 700px in
+   su resta il conto a tre colonne; sotto, il conto è nascosto e c'è questa. */
+.catena { display: none; }
+@media (max-width: 700px) {
+  .conto { display: none; }
+  .catena { display: block; }
+
+  /* i tre numeri, in fila */
+  .catena__conto {
+    list-style: none; margin: 0; padding: var(--s-5) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--c-filo-forte); border-bottom: 1px solid var(--c-filo);
+  }
+  .catena__conto > li { min-width: 0; padding-inline: 12px; border-left: 1px solid var(--c-filo); }
+  .catena__conto > li:first-child { padding-left: 0; border-left: 0; }
+  .catena__conto > li:last-child { padding-right: 0; }
+  .catena__t { margin: 0; font: 600 14px/1.25 var(--f-display); letter-spacing: -.005em; color: var(--c-t1); }
+  .catena__n {
+    display: block; margin-bottom: 10px; transform-origin: 50% 0;
+    font: 600 clamp(56px, 17vw, 72px)/.84 var(--f-display); letter-spacing: -.05em;
+    font-variant-numeric: tabular-nums; color: var(--c-t1);
+  }
+  .catena__zero .catena__n { color: transparent; -webkit-text-stroke: 2.5px var(--c-rottura); }
+
+  /* la catena: anelli e fili rotti */
+  .catena__fila { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; }
+  .catena__nodo, .catena__rottura { position: relative; padding-left: 44px; }
+  .catena__nodo {
+    padding-block: 12px; font: 600 21px/1.2 var(--f-display); letter-spacing: -.012em; color: var(--c-t1);
+  }
+  /* l'anello: il quadrato del marchio, vuoto */
+  .catena__nodo::before {
+    content: ''; position: absolute; left: 3px; top: 50%; width: 18px; height: 18px; margin-top: -9px;
+    border: 2px solid var(--c-t2); border-radius: 4px; background: var(--c-base); z-index: 1;
+  }
+  .catena__rottura { padding-block: 10px; font: 500 16px/1.3 var(--f-display); color: var(--c-t2); }
+  .catena__rottura b { font-weight: 600; color: var(--c-t1); }
+  /* il filo tratteggiato fra due anelli... */
+  .catena__rottura::before {
+    content: ''; position: absolute; left: 11px; top: -9px; bottom: -9px; width: 0;
+    border-left: 2px dashed rgba(240,75,58,.7);
+  }
+  /* ...e il suo segno, a metà del filo */
+  .catena__rottura::after {
+    content: ''; position: absolute; left: 0; top: 50%; width: 24px; height: 24px; margin-top: -12px; z-index: 1;
+    border-radius: 50%; background: var(--c-base) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F04B3A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center / 14px no-repeat;
+    box-shadow: inset 0 0 0 1.5px var(--c-rottura);
+  }
+  .catena__nota { margin: var(--s-5) 0 0; font: 400 15px/1.55 var(--f-display); color: var(--c-t3); max-inline-size: 36ch; }
+  .catena__nota + .catena__nota { margin-top: var(--s-3); }
+  .catena__zero-nota {
+    margin: var(--s-6) 0 0; padding-top: var(--s-5); border-top: 1px solid var(--c-filo);
+    font: 600 19px/1.4 var(--f-display); letter-spacing: -.01em; color: var(--c-t1); max-inline-size: 26ch;
+  }
+
+  /* i tre numeri cadono al loro posto, in ordine (stesso gesto del conto) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .catena__conto > li .catena__n { animation: conto-scende linear both; animation-timeline: view(); }
+      .catena__conto > li:nth-child(1) .catena__n { animation-range: entry 10% entry 60%; }
+      .catena__conto > li:nth-child(2) .catena__n { animation-range: entry 20% entry 70%; }
+      .catena__conto > li:nth-child(3) .catena__n { animation-range: entry 30% entry 80%; }
+    }
+  }
+}
+
 /* La frase che chiude il capitolo: il costo, detto una volta e grande. */
 /* Giro 3 effetti: la frase del costo è il punto del capitolo, e si
    accende parola per parola (motion.css, [data-accendi]). Alla misura

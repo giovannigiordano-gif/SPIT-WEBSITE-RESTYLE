@@ -112,6 +112,28 @@
   .hero__mark { width: 92px; translate: -50% 18%; }
 }
 
+/* 01.12, telefono: il simbolo di scroll sotto la copertina («perché la gente scrolli»).
+   Una capsula con il pallino che scende, come il mouse: un solo segnale,
+   nel flusso, che sale via con la pagina. Dai 700px in su non c'è. */
+.hero__scroll { display: none; }
+@media (max-width: 700px) {
+  .hero__scroll { display: grid; justify-items: center; gap: 8px; margin-top: var(--s-4); color: var(--c-t3); text-decoration: none; }
+  .hero__scroll-m { position: relative; width: 26px; height: 42px; border: 1.75px solid currentColor; border-radius: 14px; }
+  .hero__scroll-m i {
+    position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px;
+    border-radius: 2px; background: var(--c-ar);
+    animation: scroll-pallino 1.8s var(--ease-scatto) infinite;
+  }
+  .hero__scroll-t { font: 500 12px/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; }
+}
+@keyframes scroll-pallino {
+  0%   { translate: 0 0; opacity: 0; }
+  25%  { opacity: 1; }
+  70%  { translate: 0 14px; opacity: 1; }
+  100% { translate: 0 14px; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hero__scroll-m i { animation: none; } }
+
 /* ── LA SCENA WEBGL (scena3d.js; dal 16.10 anche sul telefono) ────────────
    La tela SBORDA sotto l'hero di 26vh: il marchio montato sta a cavallo
    del bordo e scende nella sezione successiva. Entra in dissolvenza sopra
@@ -574,9 +596,39 @@ html.barra-via .hero__campo i { animation-play-state: paused; }
 
 @media (max-width: 1100px), (prefers-reduced-motion: reduce) {
   .squadra__wrap { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: var(--margine); scroll-padding-inline: var(--margine); }
-  .squadra__pista { -webkit-mask-image: none; mask-image: none; transform: none !important; }
+  .squadra__wrap:not(.scorre) .squadra__pista { transform: none !important; }
+  .squadra__pista { -webkit-mask-image: none; mask-image: none; }
   .pers { scroll-snap-align: start; scale: 1; opacity: 1; width: min(72vw, 290px); }
   .squadra__cmd { display: none; }
+}
+
+/* TELEFONO (01.12): «lo slideshow del team a scorrimento continuo e almeno
+   3 persone per vista». Le schede scendono a 29vw (tre intere e uno
+   spiraglio della quarta) e scorrono da sole (motion.js, carosello, solo
+   sotto i 700px e a movimento pieno); con movimento ridotto restano lo
+   scroll nativo, della stessa misura. Sul ritratto restano nome e ruolo:
+   il reparto, a quella larghezza, non ci sta. */
+@media (max-width: 700px) {
+  .squadra__pista { gap: 10px; }
+  .pers { width: 29vw; }
+  .pers__rep { display: none; }
+  .pers__txt { padding: 30px 8px 9px; gap: 2px; }
+  .pers__txt .t-t2 { font-size: 13px; line-height: 1.15; letter-spacing: -.01em; }
+  .pers__txt .t-piccolo { font-size: 12px; line-height: 1.2; }
+  .pers--porta { padding: var(--s-3); gap: var(--s-2); align-content: center; }
+  .pers--porta .t-eyebrow { font-size: 12px; letter-spacing: .04em; }
+  .pers--porta .t-t1 { font-size: 15px; line-height: 1.2; }
+  .pers--porta .t-piccolo { display: none; }
+  .pers--porta .frecc { width: 34px; height: 34px; }
+  /* la scheda in mezzo si accende, come il passaggio del mouse sul desktop */
+  .pers.is-centro img { filter: grayscale(0); }
+  .pers.is-centro::before { box-shadow: inset 0 0 0 1px rgba(255,130,0,.45); }
+  /* lo scorrimento è guidato dal JS: niente scroll nativo, il tocco verticale resta alla pagina */
+  .squadra__wrap.scorre { overflow: hidden; scroll-snap-type: none; padding-inline: 0; }
+  .squadra__wrap.scorre .squadra__pista { touch-action: pan-y; }
+  /* il bottone di pausa (SC 2.2.2) c'è anche qui: sotto il sommario, senza frecce */
+  .squadra--scorre .squadra__cmd { display: flex; position: static; margin-top: var(--s-5); }
+  .squadra--scorre #sq-prev, .squadra--scorre #sq-next { display: none; }
 }
 
 /* ── TESTIMONIANZE VIDEO ──────────────────────────────────────────────────
@@ -779,6 +831,23 @@ a.indice__cta::after { content: ''; position: absolute; inset: 0; }
 @media (max-width: 1100px) { .mappa { aspect-ratio: 16 / 9; } }
 @media (max-width: 900px) { .dove__info { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .mappa { aspect-ratio: 5 / 4; } }
+
+/* TELEFONO (01.12): «Dove siamo in una card». Titolo, mappa e sedi stanno
+   in un solo pannello, inset dai bordi; dentro, le tre sedi diventano
+   righe (una card dentro una card sarebbe rumore). */
+@media (max-width: 700px) {
+  .dove > .wrap {
+    width: calc(100% - 28px); padding: var(--s-6) var(--s-4) var(--s-3);
+    background: var(--c-sup-1); border: 1px solid var(--c-filo); border-radius: var(--r-panel);
+  }
+  .dove .testa { margin-bottom: var(--s-5); }
+  .dove .mappa { border-radius: var(--r-card); }
+  .dove__info { margin-top: var(--s-3); gap: 0; }
+  .dove .sede, .dove .sede:hover {
+    background: none; border: 0; border-top: 1px solid var(--c-filo); border-radius: 0; padding: var(--s-5) 0;
+  }
+  .dove .sede:first-child { border-top: 0; }
+}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    COMPONENTI DELLE PAGINE INTERNE

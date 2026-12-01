@@ -54,7 +54,7 @@
      Con il passaggio a gradini e la foto che vola, il cambio di pagina
      parte senza attesa di rete. -->
 <script type="speculationrules">{"prefetch":[{"where":{"or":[{"href_matches":"/*.html"},{"href_matches":"/"}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="/css/sito.css?v=622b6629f8">
+<link rel="stylesheet" href="/css/sito.css?v=bcc4686f1a">
 </head>
 <body data-pagina="home">
 <div class="sipario" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><span class="sipario__marchio"><img src="/assets/brand/logo-full-h112.webp" alt="" width="461" height="112" decoding="async"></span><span class="sipario__filo"></span></div>
@@ -201,6 +201,14 @@
     <!-- Il criterio arriva PRIMA del CTA, non dopo: è la sola cosa che
          trasforma «Candida la tua azienda» da posa in serietà. -->
     <p class="t-micro hero__sotto apri-3">Fatturato 1–5 M€ · No start-up · Risposta in 48 ore lavorative</p>
+
+    <!-- 01.12, telefono: «un simbolino di scroll nella hero, perché la gente
+         scrolli». Solo sotto i 700px (hero.css/sections.css). Sta nel flusso,
+         sotto il criterio: sale con la pagina, nessun JS. -->
+    <a class="hero__scroll apri-3" href="#contro" aria-label="Scorri per continuare">
+      <span class="hero__scroll-m" aria-hidden="true"><i></i></span>
+      <span class="hero__scroll-t" aria-hidden="true">Scorri</span>
+    </a>
   </div>
 
 </section>
@@ -268,6 +276,32 @@
         <h3 class="conto__tit"><span class="conto__n">0</span> responsabili del fatturato</h3>
         <p class="conto__nota">È il numero che nessuno dei quattro ha nel contratto. Rimane solo tuo.</p>
       </div>
+    </div>
+
+    <!-- 01.12, telefono: «4 fornitori, 3 passaggi, 0 responsabili è poco
+         leggibile e poco chiara». Sotto i 700px le tre colonne (qui sopra,
+         .conto) lasciano il posto a una sola catena: i tre numeri in fila,
+         poi i quattro fornitori come anelli e fra un anello e l'altro i tre
+         passaggi che si rompono. Stessi testi, nessuno nuovo. Sopra i 700px
+         questo blocco è nascosto, sotto lo è .conto. -->
+    <div class="catena">
+      <ul class="catena__conto">
+        <li><h3 class="catena__t"><span class="catena__n">4</span> fornitori da coordinare</h3></li>
+        <li><h3 class="catena__t"><span class="catena__n">3</span> passaggi senza padrone</h3></li>
+        <li class="catena__zero"><h3 class="catena__t"><span class="catena__n">0</span> responsabili del fatturato</h3></li>
+      </ul>
+      <ol class="catena__fila" aria-label="Dove si rompe la catena dei quattro fornitori">
+        <li class="catena__nodo">Agenzia ads</li>
+        <li class="catena__rottura"><b>Il contatto non passa.</b></li>
+        <li class="catena__nodo">Freelance copy</li>
+        <li class="catena__rottura"><b>L'obiezione non torna.</b></li>
+        <li class="catena__nodo">Recruiter</li>
+        <li class="catena__rottura"><b>Il venditore resta solo.</b></li>
+        <li class="catena__nodo">Formatore</li>
+      </ol>
+      <p class="catena__nota">Quattro fatture, quattro referenti, quattro calendari.</p>
+      <p class="catena__nota">Nessuno dei quattro risponde di cosa succede fra sé e il successivo.</p>
+      <p class="catena__zero-nota">È il numero che nessuno dei quattro ha nel contratto. Rimane solo tuo.</p>
     </div>
 
     <p class="contro__chiusa" data-accendi style="--n:24"> <span class="acc" style="--k:0">E</span> <span class="acc" style="--k:1">paghi</span> <span class="acc" style="--k:2"><strong>quattro</strong></span> <span class="acc" style="--k:3"><strong>volte</strong></span> <span class="acc" style="--k:4"><strong>lo</strong></span> <span class="acc" style="--k:5"><strong>stesso</strong></span> <span class="acc" style="--k:6"><strong>contatto</strong>:</span> <span class="acc" style="--k:7">una</span> <span class="acc" style="--k:8">per</span> <span class="acc" style="--k:9">portarlo,</span> <span class="acc" style="--k:10">una</span> <span class="acc" style="--k:11">per</span> <span class="acc" style="--k:12">scaldarlo,</span> <span class="acc" style="--k:13">una</span> <span class="acc" style="--k:14">per</span> <span class="acc" style="--k:15">assumere</span> <span class="acc" style="--k:16">chi</span> <span class="acc" style="--k:17">lo</span> <span class="acc" style="--k:18">chiama,</span> <span class="acc" style="--k:19">una</span> <span class="acc" style="--k:20">per</span> <span class="acc" style="--k:21">insegnargli</span> <span class="acc" style="--k:22">a</span> <span class="acc" style="--k:23">chiudere.</span> </p>
@@ -623,6 +657,6 @@
      scaricati e avviati per niente, anche sui telefoni. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
-<script src="/js/motion.js?v=aa0b326090" defer></script>
+<script src="/js/motion.js?v=da9a5b6dc4" defer></script>
 </body>
 </html>

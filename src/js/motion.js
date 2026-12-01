@@ -301,16 +301,30 @@
        · zero blur per frame;
        · zero layout thrashing: le letture sono in cache.
      Sotto 1100px e in reduced-motion non parte affatto: il contenitore
-     diventa uno scroll-snap nativo, più veloce e più familiare.         */
-  function carosello({ wrap, pista, cards, pausa, prev, next, v = .03 }) {
-    if (!wrap || !pista || RM() || !matchMedia('(min-width: 1101px)').matches) return;
+     diventa uno scroll-snap nativo, più veloce e più familiare.
+     Eccezione (01.12, «lo slideshow del team a scorrimento continuo da
+     mobile»): con `vm` il carosello parte anche sotto i 700px, senza il
+     ventaglio 3D, a quella velocità; il contenitore prende .scorre e la
+     sezione .squadra--scorre (sections.css) e il bottone di pausa torna.  */
+  function carosello({ wrap, pista, cards, pausa, prev, next, v = .03, vm = 0 }) {
+    if (!wrap || !pista || RM()) return;
+    const largo = matchMedia('(min-width: 1101px)').matches;
+    const telefono = !largo && vm && matchMedia('(max-width: 700px)').matches;
+    if (!largo && !telefono) return;
+    if (telefono) {
+      v = vm;
+      wrap.classList.add('scorre');
+      wrap.closest('section')?.classList.add('squadra--scorre');
+    }
 
     let pos = 0, speed = v, target = v, last = 0, raf = 0, visibile = true, bloccato = false;
     let cache = [], meta = 0;
 
     const misura = () => {
       cache = $$(cards, pista).map(n => ({ n, l: n.offsetLeft, w: n.offsetWidth }));
-      meta = pista.scrollWidth / 2;
+      /* il periodo del loop: dalla prima scheda alla sua copia (metà della
+         pista meno mezzo gap, se si prende scrollWidth/2: un salto a ogni giro) */
+      meta = cache.length > 1 && cache.length % 2 === 0 ? cache[cache.length / 2].l - cache[0].l : pista.scrollWidth / 2;
     };
     misura();
 
@@ -326,6 +340,8 @@
       const vpC = innerWidth / 2, soglia = innerWidth * .45;
       for (const c of cache) {
         const cx = c.l + pos + c.w / 2;
+        /* telefono: niente ventaglio, si accende solo la scheda in mezzo */
+        if (telefono) { c.n.classList.toggle('is-centro', Math.abs(cx - vpC) < c.w / 2); continue; }
         /* Il centro è il PICCO. Sul riferimento la formula è invertita —
            misurata dal vivo: 0,841 al centro contro 1,06 ai bordi, cioè
            una valle dove doveva esserci un picco.                      */
@@ -434,7 +450,7 @@
     $$('.scheda', nwrap).forEach(n => ioC.observe(n));
   }
   carosello({ wrap: $('#squadra-wrap'), pista: $('#squadra-pista'), cards: '.pers',
-              pausa: '#squadra-pausa', prev: '#sq-prev', next: '#sq-next', v: .024 });
+              pausa: '#squadra-pausa', prev: '#sq-prev', next: '#sq-next', v: .024, vm: .032 });
 
   /* IL NASTRO DEI LOGHI fuori schermo si ferma (16.10, «ottimizza per
      mobile»): un'animazione infinita che gira dove nessuno guarda è solo

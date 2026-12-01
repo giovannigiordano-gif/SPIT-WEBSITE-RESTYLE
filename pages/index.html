@@ -76,6 +76,14 @@ desc: Pubblicità, marketing a risposta diretta, reclutamento e formazione della
     <!-- Il criterio arriva PRIMA del CTA, non dopo: è la sola cosa che
          trasforma «Candida la tua azienda» da posa in serietà. -->
     <p class="t-micro hero__sotto apri-3">Fatturato 1–5 M€ · No start-up · Risposta in 48 ore lavorative</p>
+
+    <!-- 01.12, telefono: «un simbolino di scroll nella hero, perché la gente
+         scrolli». Solo sotto i 700px (hero.css/sections.css). Sta nel flusso,
+         sotto il criterio: sale con la pagina, nessun JS. -->
+    <a class="hero__scroll apri-3" href="#contro" aria-label="Scorri per continuare">
+      <span class="hero__scroll-m" aria-hidden="true"><i></i></span>
+      <span class="hero__scroll-t" aria-hidden="true">Scorri</span>
+    </a>
   </div>
 
 </section>
@@ -143,6 +151,32 @@ desc: Pubblicità, marketing a risposta diretta, reclutamento e formazione della
         <h3 class="conto__tit"><span class="conto__n">0</span> responsabili del fatturato</h3>
         <p class="conto__nota">È il numero che nessuno dei quattro ha nel contratto. Rimane solo tuo.</p>
       </div>
+    </div>
+
+    <!-- 01.12, telefono: «4 fornitori, 3 passaggi, 0 responsabili è poco
+         leggibile e poco chiara». Sotto i 700px le tre colonne (qui sopra,
+         .conto) lasciano il posto a una sola catena: i tre numeri in fila,
+         poi i quattro fornitori come anelli e fra un anello e l'altro i tre
+         passaggi che si rompono. Stessi testi, nessuno nuovo. Sopra i 700px
+         questo blocco è nascosto, sotto lo è .conto. -->
+    <div class="catena">
+      <ul class="catena__conto">
+        <li><h3 class="catena__t"><span class="catena__n">4</span> fornitori da coordinare</h3></li>
+        <li><h3 class="catena__t"><span class="catena__n">3</span> passaggi senza padrone</h3></li>
+        <li class="catena__zero"><h3 class="catena__t"><span class="catena__n">0</span> responsabili del fatturato</h3></li>
+      </ul>
+      <ol class="catena__fila" aria-label="Dove si rompe la catena dei quattro fornitori">
+        <li class="catena__nodo">Agenzia ads</li>
+        <li class="catena__rottura"><b>Il contatto non passa.</b></li>
+        <li class="catena__nodo">Freelance copy</li>
+        <li class="catena__rottura"><b>L'obiezione non torna.</b></li>
+        <li class="catena__nodo">Recruiter</li>
+        <li class="catena__rottura"><b>Il venditore resta solo.</b></li>
+        <li class="catena__nodo">Formatore</li>
+      </ol>
+      <p class="catena__nota">Quattro fatture, quattro referenti, quattro calendari.</p>
+      <p class="catena__nota">Nessuno dei quattro risponde di cosa succede fra sé e il successivo.</p>
+      <p class="catena__zero-nota">È il numero che nessuno dei quattro ha nel contratto. Rimane solo tuo.</p>
     </div>
 
     <p class="contro__chiusa" data-accendi>
